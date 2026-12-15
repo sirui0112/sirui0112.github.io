@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小工具</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F6F7F4; --surface:#FFFFFF; --ink:#171A16; --ink-2:#5B615A;
+  --line:#E3E7E0; --accent:#14655C;
+  --shadow:0 1px 2px rgba(23,26,22,.05),0 10px 26px -16px rgba(23,26,22,.30);
+}
+@media (prefers-color-scheme:dark){
+  :root{--ground:#121513; --surface:#1B1F1C; --ink:#E9EDE7; --ink-2:#A6ADA4; --line:#2B312C; --accent:#5FB8AC;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;}
+main{max-width:560px;margin:0 auto;padding:56px 20px 40px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.02em}
+.sub{color:var(--ink-2);margin:0 0 28px;font-size:14px}
+.list{display:grid;gap:12px}
+a.card{display:flex;align-items:center;gap:16px;padding:16px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+  color:inherit;text-decoration:none;transition:transform .12s ease,border-color .12s ease}
+a.card:hover{transform:translateY(-1px);border-color:var(--accent)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card img{width:52px;height:52px;border-radius:12px;flex:none}
+.card b{display:block;font-size:17px}
+.card span{color:var(--ink-2);font-size:14px}
+footer{margin-top:32px;color:var(--ink-2);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>小工具</h1>
+  <p class="sub">手机上用的网页工具都在这里。点开后可以「添加到主屏幕」。</p>
+  <div class="list">
+    <a class="card" href="./mind-journal/">
+      <img src="./mind-journal/icon-192.png" alt="">
+      <div><b>心绪随记</b><span>随手记想法、insights 和心情</span></div>
+    </a>
+    <a class="card" href="./daily-tracker/">
+      <img src="./daily-tracker/icon-192.png" alt="">
+      <div><b>生活流水账</b><span>吃药、喝水、买菜，一键记录</span></div>
+    </a>
+  </div>
+  <footer>数据都只在你自己的设备或私有仓库里，这个页面不存任何内容。</footer>
+</main>
+</body>
+</html>
