@@ -40,14 +40,15 @@ h1{margin:0;font-size:24px;font-weight:800;text-wrap:balance}
 .note li{padding-left:14px;position:relative}
 .note li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 
-.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-6px 0;
-  position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;margin:-8px 0;
+  display:flex;flex-direction:column;gap:8px}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:6;background:var(--bg)}
-section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 56px)}
+section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 100px)}
 .jump a{flex:none;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;background:var(--card);padding:6px 12px;border-radius:999px}
 .jump a:hover{color:var(--acc)}
-.sort{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:-4px 0 -6px}
+.sort{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 .seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px}
 .seg button{font:700 13px var(--f);color:var(--mute);background:none;border:0;padding:5px 12px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
@@ -192,11 +193,11 @@ function render(D){
         <p>${esc(date)} · latest close ${esc(D.market_date)}</p>
         <ul class="note">${D.summary.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
     </div>
-    <div class="sort">Sort<span class="seg" role="group" aria-label="Sort">${Object.entries(SORTS).map(([k, t]) =>
+    <div class="bar"><div class="sort">Sort<span class="seg" role="group" aria-label="Sort">${Object.entries(SORTS).map(([k, t]) =>
       `<button type="button" data-sort="${k}" aria-pressed="${k === sortBy}">${t}</button>`).join("")}</span></div>
     <nav class="jump" aria-label="Sections">
       <a href="#sg">SG</a><a href="#us">US</a><a href="#hk">HK</a><a href="#indices">Indices</a><a href="#watch">Watchlist</a><a href="#macro">FX &amp; crypto</a><a href="#vix">VIX</a><a href="#rates">Rates</a>
-    </nav>
+    </nav></div>
     ${sections}${vix}${rates}
     <footer>Tap any row for 1W / 1M / YTD, a price chart and the 52-week range. STALE means no new price for several days.
       Trend: Uptrend when price &gt; 50-day &gt; 200-day average, Downtrend when the reverse, otherwise Range.
