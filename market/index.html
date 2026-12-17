@@ -40,7 +40,11 @@ h1{margin:0;font-size:24px;font-weight:800;text-wrap:balance}
 .note li{padding-left:14px;position:relative}
 .note li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 
-.jump{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin:-6px 0}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-6px 0;
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+.jump::-webkit-scrollbar{display:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:6;background:var(--bg)}
+section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 56px)}
 .jump a{flex:none;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;background:var(--card);padding:6px 12px;border-radius:999px}
 .jump a:hover{color:var(--acc)}
 .sort{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:-4px 0 -6px}
