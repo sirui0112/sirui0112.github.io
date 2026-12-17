@@ -7,6 +7,6 @@
 | `/` | 总入口 |
 | `/mind-journal/` | 心绪随记（日记数据在私有仓库 `mind-journal-data`） |
 | `/daily-tracker/` | 生活流水账 |
-| `/market/` | 市场日报（由私有仓库 `financial-market-daily` 的 Actions 每天推送，不要手动改） |
+| `/market/` | 市场日报（数据在私有仓库 `financial-market-daily` 的 `data/latest.json`，页面用 token 读取，可复用心绪随记的 token） |
 
 每个子文件夹是一个独立的 PWA。改完某个工具的 `index.html` 后，先在它的文件夹里跑 `python3 build.py`，再提交。
