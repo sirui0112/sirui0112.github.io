@@ -43,6 +43,11 @@ h1{margin:0;font-size:24px;font-weight:800;text-wrap:balance}
 .jump{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin:-6px 0}
 .jump a{flex:none;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;background:var(--card);padding:6px 12px;border-radius:999px}
 .jump a:hover{color:var(--acc)}
+.sort{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:-4px 0 -6px}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px}
+.seg button{font:700 13px var(--f);color:var(--mute);background:none;border:0;padding:5px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 section h2{font-size:16px;font-weight:800;margin:0 0 8px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 section h2 small{font-size:12px;font-weight:500;color:var(--mute)}
@@ -136,7 +141,19 @@ function row(i){
 
 const TITLES = {hold_sg:"Singapore holdings", hold_us:"US holdings", hold_hk:"Hong Kong holdings", indices:"Indices", watch:"Watchlist", macro:"Commodities, crypto & FX"};
 
+const SORTS = {default: "Default", up: "Top gainers", down: "Top losers"};
+let sortBy = (() => { try { return localStorage.getItem("mk.sort") || "default"; } catch (e) { return "default"; } })();
+if (!SORTS[sortBy]) sortBy = "default";
+let current = null;
+function sorted(items){
+  if (sortBy === "default") return items;
+  const dir = sortBy === "up" ? -1 : 1;
+  const key = i => (i.missing || i.d1 == null) ? Infinity : dir * i.d1;
+  return [...items].sort((a, b) => key(a) - key(b));
+}
+
 function render(D){
+  current = D;
   const items = {};
   D.groups.forEach(g => g.items.forEach(i => items[i.ticker] = i));
   const groups = Object.fromEntries(D.groups.map(g => [g.key, g]));
@@ -147,7 +164,7 @@ function render(D){
     const g = groups[k], ok = g.items.filter(i => !i.missing && i.d1 != null);
     const up = ok.filter(i => i.d1 > 0).length;
     return `<section id="${SECTION_IDS[k]}"><h2>${esc(TITLES[k] || g.title)}<small>${up} of ${ok.length} up</small></h2>
-      <div class="list">${g.items.map(row).join("")}</div></section>`;
+      <div class="list">${sorted(g.items).map(row).join("")}</div></section>`;
   }).join("");
 
   const vix = v ? `<section id="vix"><h2>Volatility (VIX)<small>${esc(v.regime)}</small></h2><div class="list">
@@ -171,6 +188,8 @@ function render(D){
         <p>${esc(date)} · latest close ${esc(D.market_date)}</p>
         <ul class="note">${D.summary.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
     </div>
+    <div class="sort">Sort<span class="seg" role="group" aria-label="Sort">${Object.entries(SORTS).map(([k, t]) =>
+      `<button type="button" data-sort="${k}" aria-pressed="${k === sortBy}">${t}</button>`).join("")}</span></div>
     <nav class="jump" aria-label="Sections">
       <a href="#sg">SG</a><a href="#us">US</a><a href="#hk">HK</a><a href="#indices">Indices</a><a href="#watch">Watchlist</a><a href="#macro">FX &amp; crypto</a><a href="#vix">VIX</a><a href="#rates">Rates</a>
     </nav>
@@ -180,6 +199,11 @@ function render(D){
       Price returns only, dividends excluded. Data from Yahoo Finance and FRED, updated each weekday morning. Pages that couldn't refresh show the last report saved on this device.
       Generated ${esc(D.generated_at.replace("T", " "))} SGT.</footer>`;
 
+  document.querySelectorAll("[data-sort]").forEach(b => b.addEventListener("click", () => {
+    sortBy = b.dataset.sort;
+    try { localStorage.setItem("mk.sort", sortBy); } catch (e) {}
+    const y = scrollY; render(current); scrollTo(0, y);
+  }));
   document.querySelectorAll(".row[data-t]>button").forEach(b => b.addEventListener("click", () => {
     const r = b.parentElement, open = r.querySelector(".det");
     if (open) { open.remove(); b.setAttribute("aria-expanded", "false"); return; }
