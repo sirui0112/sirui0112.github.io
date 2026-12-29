@@ -52,6 +52,14 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .res dd.big{font-weight:700;font-size:16px}
 .be{margin-top:14px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .be b{font-variant-numeric:tabular-nums}
+.res .diff{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.cmp{margin-top:14px}
+.cmp h3{margin:0 0 6px}
+.cmp table{table-layout:fixed}
+.cmp th:first-child{width:18%}
+@media (max-width:619px){.cmp table{font-size:12.5px}.cmp th,.cmp td{padding:6px 5px}}
+.cmp td.hl{background:var(--warn-soft);font-weight:600}
+.cmp .legend{display:inline-block;background:var(--warn-soft);border:1px solid var(--line);border-radius:4px;padding:0 6px}
 .tw{overflow-x:auto;margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
@@ -63,7 +71,7 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
 <body>
 <main>
 <h1>新加坡副业税务：个体户 vs 私人公司</h1>
-<p class="sub">填工资（可以留空）和副业利润，实时比较个体户和公司（利润留存）各交多少税、留下多少钱。</p>
+<p class="sub">填工资（可以留空）和副业利润，实时比较个体户和公司的三种做法（利润留存、全部派息、董事费 + 派息）各交多少税、留下多少钱。</p>
 <p class="note"><b>不是税务意见。</b>这里是按公开规则做的粗算，只用来理解量级。真要开公司或报税，先找持牌会计师或 IRAS 核对。全文说的都是合法节税：用法律明文给的税率、免税额和结构，不是逃税。输入只在你的浏览器里计算，不上传、不保存。</p>
 
 <section class="panel" aria-label="计算器">
@@ -89,14 +97,28 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
   </div>
   <p class="mode" id="mode"></p>
   <div class="cards" id="cards"></div>
+  <div class="cmp">
+    <h3>公司的三种做法，区别在哪</h3>
+    <div class="be" id="gap"></div>
+    <p class="mode"><span class="legend">底色标出的格子</span> 是和另外两种不一样的地方。</p>
+    <div class="tw"><table>
+    <tr><th></th><th>利润留存</th><th>全部派息</th><th>董事费 + 派息</th></tr>
+    <tr><td><b>公司税</b></td><td>按全部利润交</td><td>按全部利润交（和留存一样）</td><td class="hl">先扣掉董事费，剩下的才交</td></tr>
+    <tr><td><b>个人所得税</b></td><td>不用交</td><td>不用交（一级股息免税）</td><td class="hl">董事费要交，和工资合并计税；股息部分免税</td></tr>
+    <tr><td><b>钱在哪里</b></td><td class="hl">在公司账上，不能私用；以后再派息也不用补税</td><td>全部到你手里</td><td>全部到你手里</td></tr>
+    <tr><td><b>算不算劳动所得</b></td><td>不算</td><td>不算</td><td class="hl">董事费算，可以用劳动所得减免</td></tr>
+    <tr><td><b>适合</b></td><td>钱要继续投进生意</td><td>有工资、税档已经高，想把钱拿出来</td><td>没有工资、利润较高，个人低税档还空着</td></tr>
+    </table></div>
+  </div>
   <div class="be" id="be"></div>
-  <p class="mode">假设：个税按居民税率表（YA2024 起），不计个税退税；个体户成本 $100/年（ACRA 续期，自己报税）；公司税不计公司税退税；没有工资时个人只算劳动所得减免 $1,000，没算 WMCR、父母税务回扣、SRS 等其他个人减免；有工资时假设这些减免已经用在工资上，副业直接叠在边际税率上。「流失」= 税 + 合规成本。个体户利润超过 $6k 要强制交自雇 MediSave，钱进你自己的账户、不算流失，也不影响公司税，这里不单列；它能抵个税，计算器按 35-45 岁费率扣了这部分减免。公司只算利润全部留在公司（不发董事费、不派息）；以后派一级股息不用再交个税。</p>
+  <p class="mode">假设：个税按居民税率表（YA2024 起），不计个税退税；个体户成本 $100/年（ACRA 续期，自己报税）；公司税不计公司税退税；没有工资时个人只算劳动所得减免 $1,000，没算 WMCR、父母税务回扣、SRS 等其他个人减免；有工资时假设这些减免已经用在工资上，副业直接叠在边际税率上。「流失」= 税 + 合规成本。个体户利润超过 $6k 要强制交自雇 MediSave，钱进你自己的账户、不算流失，也不影响公司税，这里不单列；它能抵个税，计算器按 35-45 岁费率扣了这部分减免。公司三种做法都假设你是唯一股东、当年利润当年处理完；董事费 + 派息按 $500 一档，找「流失」最少的董事费。</p>
 </section>
 
 <h2>一句话结论</h2>
 <ul>
   <li><b>有工资、边际税率较高时</b>，副业利润过一个不高的门槛，私人公司（利润交约 4-8% 的公司税，再派免税的一级股息）就比个体户省；门槛和省多少看你的工资，上面计算器按你填的数实时算。</li>
-  <li><b>不领工资时</b>，个人的免税额和低档税率够用，利润不高时个体户更省；利润高了公司留存才更省。</li>
+  <li><b>不领工资时</b>，个人的免税额和低档税率够用，利润不高时个体户更省；利润高了开公司才更省，其中「董事费填满个人低税档 + 剩下的派息」通常流失最少。</li>
+  <li><b>留存和全部派息交的税一样多</b>，区别只是钱留在公司还是到你手里；只有加上董事费才会改变税额。</li>
   <li><b>验证期（还没有稳定利润）先别开公司：</b>公司每年先花一笔合规成本，个体户的亏损还能抵工资。</li>
 </ul>
 
@@ -169,7 +191,7 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
   <li><b>个体户：</b>个人应课税收入 = 工资应课税收入 + 副业利润 − 自雇 MediSave 减免。副业利润按你的边际税率交税，另外交自雇 MediSave（进你自己的账户）。</li>
   <li><b>公司：</b>工资照旧报税；公司利润单独交公司税（前 3 年有效税率约 4-6%，之后约 7-8%）；派出来的一级股息<b>不计入</b>你的个人收入，所以副业不会把你推进更高的个人税档。</li>
   <li><b>董事费：</b>董事费按你的边际税率交个税。工资边际税率高于公司有效税率时，最优董事费通常是 $0；没有工资时，发一部分董事费填满个人的免税额和低税档最省。</li>
-  <li>具体数字（两种做法的税、到手、平衡点）看上面的计算器：填上你的工资应课税收入就是「有工资」，留空就是「无工资」。</li>
+  <li>具体数字（四种做法的税、到手、平衡点）看上面的计算器：填上你的工资应课税收入就是「有工资」，留空就是「无工资」。</li>
 </ul>
 
 <h2>5. 个体户 vs 公司，对个人有什么影响</h2>
@@ -259,10 +281,27 @@ function coRetain(p, o) {
   var t = cit(p - o.coCost, o.sute);
   return { tax: t, cost: o.coCost, ma: 0, cash: 0, locked: p - o.coCost - t };
 }
-// 平衡点：扫描利润 $1k-$400k，找个体户的税 + 成本第一次高过公司留存的点（跟填的利润无关）
-function breakeven(o, countMa) {
+function coDividend(p, o) {
+  var r = coRetain(p, o);
+  return { tax: r.tax, cost: r.cost, ma: 0, cash: r.locked, locked: 0 };
+}
+// 先发董事费 f（公司可扣除、无 CPF、个人交税），剩下交公司税后派息；找流失最少的 f
+function coFeeDiv(p, o, step) {
+  step = step || 500;
+  var c0 = cit(p - o.coCost, o.sute);
+  var best = { leak: c0 + o.coCost, fee: 0, cit: c0, pit: 0 };
+  for (var f = 0; f <= p - o.coCost; f += step) {
+    var ct = cit(p - o.coCost - f, o.sute), pt = incrTaxPersonal(f, o);
+    if (ct + pt + o.coCost < best.leak - 1e-9) best = { leak: ct + pt + o.coCost, fee: f, cit: ct, pit: pt };
+  }
+  return { tax: best.cit + best.pit, cit: best.cit, pit: best.pit, cost: o.coCost, ma: 0,
+    cash: p - best.leak, locked: 0, fee: best.fee };
+}
+// 平衡点：扫描利润 $1k-$400k，找个体户的税 + 成本第一次高过公司的点（跟填的利润无关）
+// feeDiv=false 按留存（= 全部派息，税一样）；true 按董事费 + 派息
+function breakeven(o, countMa, feeDiv) {
   for (var p = 1000; p <= 400000; p += 1000) {
-    var s = sole(p, o), r = coRetain(p, o);
+    var s = sole(p, o), r = feeDiv ? coFeeDiv(p, o, 1000) : coRetain(p, o);
     if (s.tax + s.cost + (countMa ? s.ma : 0) > r.tax + r.cost) return p;
   }
   return null;
@@ -287,29 +326,43 @@ function breakeven(o, countMa) {
     $("mode").textContent = o.base
       ? "按「有工资」计算：副业叠在工资上，边际税率 " + marginal(o.base) + "。"
       : "按「无工资」计算：副业是唯一的劳动所得。";
-    var s = sole(p, o), r = coRetain(p, o);
+    var s = sole(p, o), r = coRetain(p, o), d = coDividend(p, o), fd = coFeeDiv(p, o);
     var rows = [
-      { k: "sole", name: "个体户", x: s, leak: s.tax + s.cost, keepLabel: "到手", keep: p - s.tax - s.cost },
-      { k: "co", name: "公司：利润留存", x: r, leak: r.tax + r.cost, keepLabel: "留在公司", keep: r.locked }
+      { name: "个体户", x: s, lines: [["个税增加", s.tax]], keepLabel: "到手", keep: p - s.tax - s.cost,
+        diff: "利润直接算你的个人收入" },
+      { name: "公司：利润留存", x: r, lines: [["公司税", r.tax]], keepLabel: "留在公司", keep: r.locked,
+        diff: "只交公司税，钱还在公司，不能私用" },
+      { name: "公司：全部派息", x: d, lines: [["公司税", d.tax], ["股息个税", 0]], keepLabel: "到手", keep: d.cash,
+        diff: "税和留存一样，但钱到你手里" },
+      { name: "公司：董事费 + 派息", x: fd, lines: [["最省的董事费", fd.fee], ["公司税", fd.cit], ["董事费个税", fd.pit]],
+        keepLabel: "到手", keep: fd.cash,
+        diff: fd.fee ? "先发董事费用掉个人低税档，剩下的派息" : "这组数字下发董事费不省税，等于全部派息" }
     ];
-    var win = rows[1].leak < rows[0].leak ? ["co"] : ["sole"];
+    rows.forEach(function (row) { row.leak = row.x.tax + row.x.cost; });
+    var min = Math.min.apply(null, rows.map(function (row) { return row.leak; }));
+    var wins = rows.filter(function (row) { return row.leak - min < 0.005; }).length;
+    var line = function (l) { return "<dt>" + l[0] + "</dt><dd>" + fmt(l[1]) + "</dd>"; };
     $("cards").innerHTML = rows.map(function (row) {
-      var x = row.x;
-      return '<div class="res' + (row.k === win[0] ? " win" : "") + '"><span class="badge">流失最少</span>' +
-        "<h4>" + row.name + "</h4><dl>" +
-        "<dt>" + (row.k === "sole" ? "个税增加" : "公司税") + "</dt><dd>" + fmt(x.tax) + "</dd>" +
-        "<dt>合规成本</dt><dd>" + fmt(x.cost) + "</dd>" +
-        "<dt>流失（税 + 成本）</dt><dd>" + fmt(row.leak) + "</dd>" +
+      return '<div class="res' + (row.leak - min < 0.005 ? " win" : "") + '"><span class="badge">流失最少' +
+        (wins > 1 ? "（并列）" : "") + "</span><h4>" + row.name + "</h4><dl>" + row.lines.map(line).join("") +
+        line(["合规成本", row.x.cost]) + line(["流失（税 + 成本）", row.leak]) +
         "<dt>" + row.keepLabel + "</dt><dd class=\"big\">" + fmt(row.keep) + "</dd>" +
-        "</dl></div>";
+        '</dl><p class="diff">' + row.diff + "</p></div>";
     }).join("");
+    var save = d.tax - fd.tax;
+    $("gap").innerHTML = p <= o.coCost
+      ? "利润还不够付公司的合规成本，三种做法都没有钱可以留或派。"
+      : "按上面的数字：<b>留存</b>和<b>全部派息</b>都交 <b>" + fmt(d.tax) + "</b> 税，差别只是 " + fmt(d.cash) +
+        " 留在公司还是到你手里。<br>" + (fd.fee
+          ? "<b>董事费 + 派息</b>：先发 " + fmt(fd.fee) + " 董事费，总税降到 <b>" + fmt(fd.tax) + "</b>，比全部派息少交 <b>" + fmt(save) + "</b>。"
+          : "<b>董事费 + 派息</b>：发董事费不会更省，最省的董事费是 $0，结果和全部派息一样。");
     var key = [o.base, o.coCost, o.sute].join("|");
-    if (!memo[key]) memo[key] = [breakeven(o, false)];
+    if (!memo[key]) memo[key] = [breakeven(o, false, false), breakeven(o, false, true)];
     var be = memo[key];
-    var say = function (v) { return v ? "利润约 <b>" + fmt(v) + "</b> 起" : "<b>$400,000 以内个体户都不更贵</b>"; };
-    $("be").innerHTML = "<b>平衡点</b>（" + (o.base ? "按你填的工资" : "无工资") + "，公司按利润留存算）：" +
-      say(be[0]) + (be[0] ? "，公司的税 + 成本低于个体户" : "") +
-      "。<br><small>平衡点是把利润从 $1,000 扫到 $400,000 找出来的，所以跟上面填的副业利润无关；改工资、合规成本或课税年会变。</small>";
+    var say = function (v) { return v ? "利润约 <b>" + fmt(v) + "</b> 起比个体户省" : "<b>$400,000 以内个体户都不更贵</b>"; };
+    $("be").innerHTML = "<b>平衡点</b>（" + (o.base ? "按你填的工资" : "无工资") + "，比税 + 成本）" +
+      "<br>公司留存或全部派息：" + say(be[0]) + "<br>公司董事费 + 派息：" + say(be[1]) +
+      "<br><small>平衡点是把利润从 $1,000 扫到 $400,000 找出来的，所以跟上面填的副业利润无关；改工资、合规成本或课税年会变。</small>";
   }
   function marginal(ci) {
     for (var i = 0; i < BRACKETS.length; i++) if (ci < BRACKETS[i][0]) return (Math.round(BRACKETS[i][1] * 1000) / 10) + "%";
