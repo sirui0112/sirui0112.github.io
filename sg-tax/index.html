@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新加坡副业税务：个体户 vs 私人公司</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="./icon.svg">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F6F7F4; --surface:#FFFFFF; --ink:#171A16; --ink-2:#5B615A;
+  --line:#E3E7E0; --accent:#14655C; --accent-soft:#E4F1EE; --warn:#9A5B12; --warn-soft:#FBF1E1;
+  --shadow:0 1px 2px rgba(23,26,22,.05),0 10px 26px -16px rgba(23,26,22,.30);
+}
+@media (prefers-color-scheme:dark){
+  :root{--ground:#121513; --surface:#1B1F1C; --ink:#E9EDE7; --ink-2:#A6ADA4; --line:#2B312C;
+    --accent:#5FB8AC; --accent-soft:#1D2D2A; --warn:#E0B070; --warn-soft:#2C251B;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;}
+main{max-width:760px;margin:0 auto;padding:40px 16px 48px}
+h1{font-size:24px;line-height:1.3;margin:0 0 6px}
+h2{font-size:19px;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:22px 0 8px}
+p,li{font-size:15px}
+a{color:var(--accent)}
+.sub{color:var(--ink-2);margin:0 0 18px;font-size:14px}
+.note{background:var(--warn-soft);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 20px}
+.note b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.form{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:620px){.form{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:14px;font-weight:600}
+label small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:2px}
+input,select{width:100%;margin-top:6px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--ground);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.mode{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.cards{display:grid;gap:10px;grid-template-columns:1fr;margin-top:16px}
+@media (min-width:620px){.cards{grid-template-columns:1fr 1fr}}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative}
+.res.win{border:2px solid var(--accent);background:var(--accent-soft)}
+.res h4{margin:0 0 6px;font-size:15px}
+.res .badge{position:absolute;top:10px;right:12px;font-size:12px;background:var(--accent);color:var(--surface);
+  padding:1px 8px;border-radius:99px;display:none}
+.res.win .badge{display:inline-block}
+.res dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:14px}
+.res dt{color:var(--ink-2)}
+.res dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.res dd.big{font-weight:700;font-size:16px}
+.be{margin-top:14px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.be b{font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:32px;color:var(--ink-2);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>新加坡副业税务：个体户 vs 私人公司</h1>
+<p class="sub">填工资（可以留空）和副业利润，实时比较四种做法交多少税、留下多少钱。</p>
+<p class="note"><b>不是税务意见。</b>这里是按公开规则做的粗算，只用来理解量级。真要开公司或报税，先找持牌会计师或 IRAS 核对。全文说的都是合法节税：用法律明文给的税率、免税额和结构，不是逃税。输入只在你的浏览器里计算，不上传、不保存。</p>
+
+<section class="panel" aria-label="计算器">
+  <div class="form">
+    <label>工资部分的应课税收入（S$/年）
+      <small>留空 = 没有工资，副业是唯一收入。填的是扣完各种减免后的数字。</small>
+      <input id="base" type="text" inputmode="numeric" placeholder="留空 = 没有工资" autocomplete="off">
+    </label>
+    <label>副业年利润（S$/年）
+      <small>收入减可扣除开支，扣税和 MediSave 之前。</small>
+      <input id="profit" type="text" inputmode="numeric" value="60000" autocomplete="off">
+    </label>
+    <label>年龄档（决定自雇 MediSave 费率）
+      <select id="age">
+        <option value="<35">35 岁以下</option>
+        <option value="35-45" selected>35 - 45 岁</option>
+        <option value="45-50">45 - 50 岁</option>
+        <option value="50+">50 岁以上</option>
+      </select>
+    </label>
+    <label>公司每年合规成本（S$）
+      <small>公司秘书、年审、编报表、报税。首年另加注册费 $315，这里不计。</small>
+      <input id="cocost" type="text" inputmode="numeric" value="1500" autocomplete="off">
+    </label>
+    <label>公司处在第几个课税年
+      <select id="sute">
+        <option value="1" selected>前 3 个课税年（新公司免税 SUTE）</option>
+        <option value="0">第 4 年起（部分免税 PTE）</option>
+      </select>
+    </label>
+    <label>WMCR 职业母亲子女减免（S$）
+      <small>只在没有工资时用到（有工资时默认已经用在工资上）。不适用填 0；2024 年起出生的孩子：第一个 8,000，第二个 10,000，第三个起 12,000。</small>
+      <input id="wmcr" type="text" inputmode="numeric" value="0" autocomplete="off">
+    </label>
+  </div>
+  <p class="mode" id="mode"></p>
+  <div class="cards" id="cards"></div>
+  <div class="be" id="be"></div>
+  <p class="mode">假设：个税按居民税率表（YA2024 起），不计个税退税；个体户成本 $100/年（ACRA 续期，自己报税）；公司税不计公司税退税；没有工资时个人只算劳动所得减免 $1,000 和你填的 WMCR（都不超过劳动所得），没算父母税务回扣、SRS 等其他减免；有工资时假设这些减免已经用在工资上，副业直接叠在边际税率上。「流失」= 税 + 合规成本；MediSave 进你自己的账户，不算流失。董事费+派息一栏按 $500 一档找总流失最少的董事费。</p>
+</section>
+
+<h2>一句话结论</h2>
+<ul>
+  <li><b>有工资、边际税率较高时</b>，副业利润过一个不高的门槛，私人公司（利润交约 4-8% 的公司税，再派免税的一级股息）就比个体户省；门槛和省多少看你的工资，上面计算器按你填的数实时算。</li>
+  <li><b>不领工资时</b>，个人的免税额和低档税率够用，利润不高时个体户更省；利润高了再开公司，用「董事费填满个人低税档 + 剩下的派息」最省。</li>
+  <li><b>验证期（还没有稳定利润）先别开公司：</b>公司每年先花一笔合规成本，个体户的亏损还能抵工资。</li>
+</ul>
+
+<h2>1. 个人所得税（简版）</h2>
+<p>居民税率表（YA2024 起，YA2027 也适用）— <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates" target="_blank" rel="noopener">IRAS 个人税率</a></p>
+<div class="tw"><table>
+<tr><th>应课税收入</th><th>税率</th><th>应课税收入</th><th>税率</th></tr>
+<tr><td>首 $20k</td><td class="n">0%</td><td>$160k-200k</td><td class="n">18%</td></tr>
+<tr><td>$20k-30k</td><td class="n">2%</td><td>$200k-240k</td><td class="n">19%</td></tr>
+<tr><td>$30k-40k</td><td class="n">3.5%</td><td>$240k-280k</td><td class="n">19.5%</td></tr>
+<tr><td>$40k-80k</td><td class="n">7%</td><td>$280k-320k</td><td class="n">20%</td></tr>
+<tr><td>$80k-120k</td><td class="n">11.5%</td><td>$320k-500k</td><td class="n">22%</td></tr>
+<tr><td>$120k-160k</td><td class="n">15%</td><td>$500k-1m</td><td class="n">23%</td></tr>
+<tr><td></td><td></td><td>超过 $1m</td><td class="n">24%</td></tr>
+</table></div>
+<ul>
+  <li><b>副业利润和工资合并计税：</b>个体户的利润就是你的个人收入，和工资加在一起按累进表算，所以副业的每一块钱都按你的<b>边际税率</b>交税。</li>
+  <li>个税退税：YA2025 是应缴税 60%、最多 $200（同一页）。YA2026/YA2027 截至核对日没查到新的个税退税，计算器不算退税。</li>
+</ul>
+
+<h2>2. 两种模式的算法</h2>
+<h3>2.1 个体户（Sole Proprietorship）</h3>
+<div class="tw"><table>
+<tr><th>项目</th><th>规则</th><th>来源</th></tr>
+<tr><td>报税</td><td>利润写进个人报税表 Form B（雇员是 B1）的「生意/自雇收入」。营业额 ≤ $200k 只填两行（营业额、调整后利润）；&gt; $200k 填四行；≥ $500k 要上传经认证的报表</td><td><a href="https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/calculating-my-business-income/calculating-business-income" target="_blank" rel="noopener">IRAS 计算生意收入</a></td></tr>
+<tr><td>税</td><td>利润（收入减可扣除开支）并入个人收入，按个人税率表计税</td><td>第 1 节</td></tr>
+<tr><td>自雇 MediSave（2026 工作年）</td><td>年净生意收入（NTI）&gt; $6,000 必须交。35-45 岁：$6k-12k 交 4.5%，$12k-18k 逐步升到 9%，&gt; $18k 交 9%，<b>最多 $8,640</b>（35 岁以下 8%/最多 $7,680；45-50 岁 10%/$9,600；50 岁以上 10.5%/$10,080）。钱进你自己的 MediSave 账户，不是白交</td><td><a href="https://www.cpf.gov.sg/service/sfc/servlet.shepherd/document/download/069IW00000G4S1QYAV" target="_blank" rel="noopener">CPF 2026 费率表 PDF</a>、<a href="https://www.cpf.gov.sg/service/article/how-do-i-derive-my-medisave-contributions-amount-as-a-self-employed-person" target="_blank" rel="noopener">CPF 说明页</a></td></tr>
+<tr><td>MediSave 的税务减免</td><td>YA2026 起：自雇的强制 MediSave 全额减免，不设上限；自愿 CPF 填充按「37% × NTI − 强制部分」和 CPF 年度上限 $37,740 取低</td><td><a href="https://www.iras.gov.sg/taxes/individual-income-tax/self-employed/deductions-for-individuals/personal-reliefs-and-tax-rebates/cpf-provident-fund-relief-for-self-employed-employee-who-is-also-self-employed" target="_blank" rel="noopener">IRAS 雇员兼自雇的 CPF 减免</a></td></tr>
+<tr><td>有工资时可申请少交 MediSave</td><td>当年工资里的普通工资（不含花红）超过 $96,000（2026 年起），可以写信给 CPF 申请限额</td><td><a href="https://www.cpf.gov.sg/service/article/what-are-the-conditions-for-applying-to-limit-my-medisave-payable-as-a-self-employed-person" target="_blank" rel="noopener">CPF 限额条件</a></td></tr>
+<tr><td>GST</td><td>应税营业额一个日历年超过 $1m（回看），或预计未来 12 个月超过 $1m（往前看）才必须注册</td><td><a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst" target="_blank" rel="noopener">IRAS 是否要注册 GST</a></td></tr>
+<tr><td>ACRA 注册</td><td>1 年 $100，3 年 $160（3 年要满足 CPF 条件），另付 $15 名字申请。有欠交的 MediSave，ACRA 不给续期</td><td><a href="https://www.acra.gov.sg/register/business/registering-different-business-structures/sole-proprietorship-or-partnership/" target="_blank" rel="noopener">ACRA 注册个体户</a></td></tr>
+</table></div>
+
+<h3>2.2 私人公司（Pte Ltd）</h3>
+<div class="tw"><table>
+<tr><th>项目</th><th>规则</th><th>来源</th></tr>
+<tr><td>公司税</td><td>应课税利润的 <b>17%</b></td><td><a href="https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes" target="_blank" rel="noopener">IRAS 公司税率、退税和免税</a></td></tr>
+<tr><td>新公司免税 SUTE（前 3 个课税年，YA2020 起）</td><td>首 $100k 免 75%，再 $100k 免 50%。条件：新加坡注册、税务居民、股东 ≤20 人且至少一个个人持股 ≥10%；投资控股和房地产开发公司不适用</td><td>同上</td></tr>
+<tr><td>部分免税 PTE（第 4 年起，YA2020 起）</td><td>首 $10k 免 75%，再 $190k 免 50%</td><td>同上</td></tr>
+<tr><td>公司税退税</td><td>YA2024、YA2025、YA2026 都是应缴税 50%，上限 $40,000（扣掉现金补助）。$2,000 现金补助要求 2025 年给至少一名本地员工交 CPF，<b>股东董事不算</b>，所以一人公司拿不到。YA2027 起还没公布，计算器不计</td><td>同上</td></tr>
+<tr><td>一级股息</td><td>新加坡居民公司派的一级股息，股东不用再交税（合作社例外）</td><td><a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/dividends" target="_blank" rel="noopener">IRAS 股息</a></td></tr>
+<tr><td>董事费</td><td>公司可以扣除；个人按收入交税，计入股东大会批准那年；股东大会批的董事费<b>不用交 CPF</b></td><td><a href="https://www.cpf.gov.sg/service/article/are-cpf-contributions-payable-for-directors" target="_blank" rel="noopener">CPF 董事要不要交 CPF</a></td></tr>
+<tr><td>董事工资</td><td>董事同时和公司签雇佣合同领工资，就要按雇员交 CPF（55 岁及以下：员工 20% + 雇主 17%，普通工资每月 $8,000 封顶，2026 年起）。多份工作每份分别封顶</td><td>同上；<a href="https://www.cpf.gov.sg/service/article/if-i-am-concurrently-employed-by-more-than-one-employer-can-i-choose-to-contribute-cpf-for-one-of-my-employments-only" target="_blank" rel="noopener">CPF 多份工作</a></td></tr>
+<tr><td>合规</td><td>至少 1 名常住新加坡的董事、1 名公司秘书（6 个月内委任，<b>不能是唯一董事本人</b>）；每年年审 $60、报 Form C-S/ECI、做账</td><td><a href="https://www.acra.gov.sg/register/business/registering-different-business-structures/local-company/appointing-company-directors-other-key-officers/" target="_blank" rel="noopener">ACRA 董事和公司秘书</a></td></tr>
+<tr><td>成本</td><td>政府费：名字 $15 + 注册 $300 = $315；年审 $60。市场价：公司秘书 $280-900/年，编报表从 $350 起，报税 $150-500/次</td><td><a href="https://singaporelegaladvice.com/law-articles/registration-compliance-fees-singapore-companies/" target="_blank" rel="noopener">Singapore Legal Advice 费用汇总</a>；<a href="https://osome.com/sg/company-secretary-singapore/price" target="_blank" rel="noopener">Osome</a>、<a href="https://sleek.com/sg/resources/corporate-secretarial-services-fees/" target="_blank" rel="noopener">Sleek</a> 秘书价格</td></tr>
+</table></div>
+
+<h3>第 4 年起没有 SUTE，只剩 PTE（合规成本按 $1,500 扣除后）</h3>
+<div class="tw"><table>
+<tr><th>公司应课税利润</th><th>SUTE（前 3 年）</th><th>PTE（之后）</th><th>有效税率（PTE）</th></tr>
+<tr><td class="n">$8,500</td><td class="n">361</td><td class="n">361</td><td class="n">4.2%</td></tr>
+<tr><td class="n">$28,500</td><td class="n">1,211</td><td class="n">1,998</td><td class="n">7.0%</td></tr>
+<tr><td class="n">$58,500</td><td class="n">2,486</td><td class="n">4,548</td><td class="n">7.8%</td></tr>
+<tr><td class="n">$98,500</td><td class="n">4,186</td><td class="n">7,948</td><td class="n">8.1%</td></tr>
+<tr><td class="n">$198,500</td><td class="n">12,622</td><td class="n">16,448</td><td class="n">8.3%</td></tr>
+</table></div>
+<p>第 4 年起公司每年多交一些，但只要你的个人边际税率明显高于 7-8%，公司仍然更便宜。</p>
+
+<h2>3. 有工资能不能另外注册个体户或公司？</h2>
+<p><b>能。</b>法律上没有「有工作就不能开个体户或公司」的规定：</p>
+<ul>
+  <li><b>个体户：</b>ACRA 的注册条件只要求你本人用 Singpass 注册、提供住址（全部业主都住海外才需要本地代表）。注册页面没有提到对受雇人士的限制。</li>
+  <li><b>公司：</b>新加坡居民可以自己当那名常住董事。但公司秘书不能是唯一董事本人，所以要么找一个人（例如家人）当秘书，要么花每年约 $300-600 请秘书公司。</li>
+  <li><b>真正的限制在雇佣合同：</b>先看合同和员工手册里的「兼职/外部业务（outside business interest）」「利益冲突」「知识产权归属」条款。很多金融机构要求外部业务<b>事先申报或批准</b>，做理财相关内容还可能碰到合规部门的规定。这一条比税更可能卡住你。</li>
+  <li>如果你在放无薪假或者带娃期间不领工资，计算器里工资留空就是这种情况。</li>
+</ul>
+
+<h2>4. 有工资时，总收入和税怎么算？</h2>
+<ul>
+  <li><b>个体户：</b>个人应课税收入 = 工资应课税收入 + 副业利润 − 自雇 MediSave 减免。副业利润按你的边际税率交税，另外交自雇 MediSave（进你自己的账户）。</li>
+  <li><b>公司：</b>工资照旧报税；公司利润单独交公司税（前 3 年有效税率约 4-6%，之后约 7-8%）；派出来的一级股息<b>不计入</b>你的个人收入，所以副业不会把你推进更高的个人税档。</li>
+  <li><b>董事费：</b>董事费按你的边际税率交个税。工资边际税率高于公司有效税率时，最优董事费通常是 $0；没有工资时，发一部分董事费填满个人的免税额和低税档最省。</li>
+  <li>具体数字（每种做法的税、MediSave、到手、平衡点）看上面的计算器：填上你的工资应课税收入就是「有工资」，留空就是「无工资」。</li>
+</ul>
+
+<h2>5. 个体户 vs 公司，对个人有什么影响</h2>
+<div class="tw"><table>
+<tr><th></th><th>个体户</th><th>私人公司</th></tr>
+<tr><td><b>平衡点</b></td><td>利润低于平衡点时更省；没有工资时平衡点高得多</td><td>利润高于平衡点时更省；工资越高、平衡点越低。按你的数字见计算器</td></tr>
+<tr><td><b>钱怎么拿出来</b></td><td>赚的就是你的，随时拿</td><td>只能通过：一级股息（免税，但要有可分配利润，按持股比例派）、董事费（要股东大会批准，交个税）、工资（交 CPF）、报销真实的公司开支。<b>公司原则上不能借钱给董事</b>，私人开支走公司会被当成收入</td></tr>
+<tr><td><b>责任</b></td><td>无限责任：生意的债务和官司由你个人承担</td><td>有限责任：一般以出资为限（但董事有法定义务，违规仍要个人负责）</td></tr>
+<tr><td><b>CPF</b></td><td>利润 &gt; $6k 强制交 MediSave（35-45 岁 9%，最多 $8,640/年），可以自愿填充 OA/SA 并有减免</td><td>派息和董事费都不产生 CPF；只有签了雇佣合同领工资才交 CPF（37%，钱被锁定）</td></tr>
+<tr><td><b>SRS</b></td><td>副业利润按较高边际税率交税时，SRS 存款（公民/PR 每年上限 $15,300，未重新核对官方页）的减免价值高</td><td>派息不交税，SRS 减免对副业没帮助（工资部分照常可用）</td></tr>
+<tr><td><b>WMCR</b></td><td>个体户利润算劳动所得。不领工资的年份，靠副业利润也能保住 WMCR（2024 年起出生的孩子：第一个 $8,000，第二个 $10,000，第三个起 $12,000）和劳动所得减免 $1,000</td><td>一级股息<b>不算</b>劳动所得。不领工资又只拿股息，WMCR 和劳动所得减免都拿不到，所以无工资时要发一点董事费</td></tr>
+<tr><td><b>$8 万减免上限</b></td><td>所有个人减免合计每年最多 $80,000；MediSave、SRS 等减免都占这个上限</td><td>公司开支在公司层面扣除，不占个人的 $8 万上限</td></tr>
+<tr><td><b>亏损</b></td><td>亏损可以抵当年的工资收入（马上省税）</td><td>亏损留在公司，只能抵公司以后的利润</td></tr>
+</table></div>
+<p>来源：<a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/working-mother's-child-relief-(wmcr)" target="_blank" rel="noopener">IRAS WMCR</a>（固定额；劳动所得包括工作、生意和专业收入；多个孩子合计不超过劳动所得的 100%；$8 万总上限）、<a href="https://www.iras.gov.sg/taxes/individual-income-tax/self-employed/deductions-for-individuals/personal-reliefs-and-tax-rebates/cpf-provident-fund-relief-for-self-employed-employee-who-is-also-self-employed" target="_blank" rel="noopener">IRAS CPF 减免</a>、<a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/dividends" target="_blank" rel="noopener">IRAS 股息</a>。</p>
+
+<h2>6. 其他值得注意的问题</h2>
+<ol>
+  <li><b>先有利润再谈结构。</b>验证期副业多半是零收入或小亏。这个阶段个体户的亏损能抵工资，公司反而每年先花一笔合规成本。年利润稳定超过平衡点一截再开公司。SUTE 按公司成立后的前 3 个课税年算，晚开不浪费这 3 年。</li>
+  <li><b>不能把工资包装成公司收入。</b>如果「副业」其实是给现在的雇主或类似雇主的人干活，IRAS 会看实质，按雇佣收入征税；所得税法第 33 条反避税条款可以否决只为省税的安排。合法节税的前提是公司真的在做独立的生意：有多个客户、自己定价、自担风险。</li>
+  <li><b>公司的钱不是你的钱。</b>要有独立银行账户、保留凭证（一般要求保留 5 年），私人开支不能走公司。拿钱只走股息、董事费、报销三条路。</li>
+  <li><b>雇佣合同和合规部门。</b>金融行业通常要求申报外部业务和个人账户，做理财内容还要守住 MAS 对理财建议的监管边界。先看合同，再决定用不用自己的名字。</li>
+  <li><b>MediSave 不是损失，但会锁钱。</b>个体户每年最多交几千到一万出头进 MediSave，到基本医疗储蓄额后溢出到 SA/RA。工资够高时可以写信给 CPF 申请少交。本来就想多存 CPF 的话，这笔钱算「强制储蓄」，不算成本。</li>
+  <li><b>父母税务回扣（PTR）可以抵个体户的税。</b>不领工资那年副业的个税本来就少，PTR 会继续往后结转，不会作废。</li>
+  <li><b>GST 和平台。</b>营业额 $1m 以下不用注册 GST。卖海外数字服务或通过平台接单时另看平台规则；平台公司已向 CPF 申报的平台工作收入，不计入自雇 MediSave 的 NTI。</li>
+  <li><b>公司会持续花钱。</b>公司秘书、年审、报税每年都要花，不做了还要申请注销（strike off）。个体户不续期就自动停止，几乎零成本。</li>
+  <li><b>报税时间。</b>公司：财年结束后 3 个月内报 ECI（年营业额 ≤ $5m 且 ECI 为零可免），每年 11 月 30 日前报 Form C-S，营业额 ≤ $200k 可以报 Form C-S (Lite)（<a href="https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/basic-guide-to-corporate-income-tax-for-companies" target="_blank" rel="noopener">IRAS 公司税基本指南</a>）。个体户：每年 4 月和工资一起报 Form B（具体截止日以当年 IRAS 通知为准）。</li>
+  <li><b>规则年年变。</b>公司税退税、个税退税每年预算案定，YA2027 起还没公布。每年 2 月预算案后这个页面的参数要重新核对。</li>
+</ol>
+
+<h2>核对日期</h2>
+<p>2026-12-29：IRAS 个人税率、公司税率/SUTE/退税、CPF 2026 自雇 MediSave 费率表、MediSave 限额条件、ACRA 个体户注册和公司董事/秘书要求、IRAS 股息/WMCR/GST 页面都在当天打开核对过。商业服务商价格以官网为准。</p>
+<p>没逐条核对官方页的几处（用之前再查）：SRS 上限 $15,300、公司不能借钱给董事、凭证保留 5 年、PTR 结转、个体户是否必须先在 ACRA 注册才能申报自雇收入。</p>
+
+<footer>不是税务意见。页面不收集任何数据，所有计算都在你的浏览器里完成。</footer>
+</main>
+
+<script>
+// CALC-BEGIN
+var BRACKETS = [[20000, 0], [30000, 0.02], [40000, 0.035], [80000, 0.07],
+  [120000, 0.115], [160000, 0.15], [200000, 0.18], [240000, 0.19],
+  [280000, 0.195], [320000, 0.20], [500000, 0.22], [1000000, 0.23], [Infinity, 0.24]];
+function personalTax(ci) {
+  var tax = 0, lo = 0;
+  for (var i = 0; i < BRACKETS.length; i++) {
+    var hi = BRACKETS[i][0], r = BRACKETS[i][1];
+    if (ci > lo) tax += (Math.min(ci, hi) - lo) * r;
+    lo = hi;
+  }
+  return tax;
+}
+var MA_AGE = { "<35": [0.04, 0.08, 7680], "35-45": [0.045, 0.09, 8640],
+  "45-50": [0.05, 0.10, 9600], "50+": [0.0525, 0.105, 10080] };
+function medisave(nti, age) {
+  var a = MA_AGE[age], loR = a[0], hiR = a[1], cap = a[2];
+  if (nti <= 6000) return 0;
+  if (nti <= 12000) return nti * loR;
+  if (nti <= 18000) {
+    var base = 12000 * loR, k = (18000 * hiR - base) / 6000;
+    return base + k * (nti - 12000);
+  }
+  return Math.min(nti * hiR, cap);
+}
+var CIT = 0.17;
+function cit(ci, sute) {
+  ci = Math.max(ci, 0);
+  var ex = sute
+    ? 0.75 * Math.min(ci, 100000) + 0.5 * Math.min(Math.max(ci - 100000, 0), 100000)
+    : 0.75 * Math.min(ci, 10000) + 0.5 * Math.min(Math.max(ci - 10000, 0), 190000);
+  return (ci - ex) * CIT;
+}
+var SOLE_COST = 100, EIR = 1000;
+// o = {base: 工资部分应课税收入（0 = 无工资）, age, coCost, sute, wmcr}
+function incrTaxPersonal(extra, o, maRelief) {
+  maRelief = maRelief || 0;
+  if (o.base) return personalTax(o.base + extra - maRelief) - personalTax(o.base);
+  if (extra <= 0) return 0;
+  var reliefs = maRelief + Math.min(EIR, extra) + Math.min(o.wmcr, extra);
+  reliefs = Math.min(reliefs, 80000);
+  return personalTax(Math.max(extra - reliefs, 0));
+}
+function sole(p, o) {
+  var ma = medisave(p, o.age), tax = incrTaxPersonal(p, o, ma);
+  return { tax: tax, cost: SOLE_COST, ma: ma, cash: p - tax - SOLE_COST - ma, locked: 0 };
+}
+function coRetain(p, o) {
+  var t = cit(p - o.coCost, o.sute);
+  return { tax: t, cost: o.coCost, ma: 0, cash: 0, locked: p - o.coCost - t };
+}
+function coDividend(p, o) {
+  var r = coRetain(p, o);
+  return { tax: r.tax, cost: r.cost, ma: 0, cash: r.locked, locked: 0 };
+}
+function coFeeDiv(p, o, step) {
+  step = step || 500;
+  var c0 = cit(p - o.coCost, o.sute);
+  var best = [c0 + o.coCost, 0, c0];
+  for (var f = 0; f <= p - o.coCost; f += step) {
+    var ct = cit(p - o.coCost - f, o.sute), pt = incrTaxPersonal(f, o);
+    var leak = ct + pt + o.coCost;
+    if (leak < best[0] - 1e-9) best = [leak, f, ct + pt];
+  }
+  return { tax: best[2], cost: o.coCost, ma: 0, cash: p - best[0], locked: 0, fee: best[1] };
+}
+function breakeven(o, countMa) {
+  for (var p = 1000; p <= 400000; p += 1000) {
+    var s = sole(p, o), fd = coFeeDiv(p, o, 1000);
+    if (s.tax + s.cost + (countMa ? s.ma : 0) > fd.tax + fd.cost) return p;
+  }
+  return null;
+}
+// CALC-END
+
+(function () {
+  if (typeof document === "undefined") return;
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (id) {
+    var v = String($(id).value).replace(/[,\s$]/g, "");
+    if (v === "") return null;
+    var n = Number(v);
+    return isFinite(n) && n >= 0 ? n : null;
+  };
+  var fmt = function (x) { return "$" + Math.round(x).toLocaleString("en-US"); };
+  var memo = {};
+  function render() {
+    var o = { base: num("base") || 0, age: $("age").value, coCost: num("cocost") || 0,
+      sute: $("sute").value === "1", wmcr: num("wmcr") || 0 };
+    var p = num("profit") || 0;
+    $("mode").textContent = o.base
+      ? "按「有工资」计算：副业叠在工资上，边际税率 " + marginal(o.base) + "。"
+      : "按「无工资」计算：副业是唯一的劳动所得。";
+    var s = sole(p, o), r = coRetain(p, o), d = coDividend(p, o), fd = coFeeDiv(p, o);
+    var rows = [
+      { k: "sole", name: "个体户", x: s, leak: s.tax + s.cost, keepLabel: "到手", keep: s.cash },
+      { k: "co", name: "公司：利润留存", x: r, leak: r.tax + r.cost, keepLabel: "留在公司", keep: r.locked },
+      { k: "co", name: "公司：全部派息", x: d, leak: d.tax + d.cost, keepLabel: "到手", keep: d.cash },
+      { k: "fd", name: "公司：董事费 + 派息", x: fd, leak: fd.tax + fd.cost, keepLabel: "到手", keep: fd.cash }
+    ];
+    // 按三类比：个体户 / 公司（留存/派息）/ 公司董事费+派息，取第一个最小值
+    var cats = [["sole", rows[0].leak], ["co", rows[2].leak], ["fd", rows[3].leak]];
+    var win = cats[0];
+    for (var i = 1; i < cats.length; i++) if (cats[i][1] < win[1]) win = cats[i];
+    $("cards").innerHTML = rows.map(function (row) {
+      var x = row.x;
+      return '<div class="res' + (row.k === win[0] ? " win" : "") + '"><span class="badge">流失最少</span>' +
+        "<h4>" + row.name + "</h4><dl>" +
+        (row.k === "fd" ? "<dt>最优董事费</dt><dd>" + fmt(x.fee) + "</dd>" : "") +
+        "<dt>" + (row.k === "sole" ? "个税增加" : row.k === "fd" ? "公司税 + 个税" : "公司税") + "</dt><dd>" + fmt(x.tax) + "</dd>" +
+        "<dt>MediSave</dt><dd>" + fmt(x.ma) + "</dd>" +
+        "<dt>合规成本</dt><dd>" + fmt(x.cost) + "</dd>" +
+        "<dt>流失（税 + 成本）</dt><dd>" + fmt(row.leak) + "</dd>" +
+        "<dt>" + row.keepLabel + "</dt><dd class=\"big\">" + fmt(row.keep) + "</dd>" +
+        "</dl></div>";
+    }).join("");
+    var key = [o.base, o.age, o.coCost, o.sute, o.wmcr].join("|");
+    if (!memo[key]) memo[key] = [breakeven(o, false), breakeven(o, true)];
+    var be = memo[key];
+    var say = function (v) { return v ? "利润约 <b>" + fmt(v) + "</b> 起" : "<b>$400,000 以内个体户都不更贵</b>"; };
+    $("be").innerHTML = "<b>平衡点</b>（" + (o.base ? "按你填的工资" : "无工资") + "，公司按董事费 + 派息算）：" +
+      say(be[0]) + (be[0] ? "，公司的税 + 成本低于个体户" : "") +
+      "。<br>如果把 MediSave 也当成本：" + say(be[1]) + "。";
+  }
+  function marginal(ci) {
+    for (var i = 0; i < BRACKETS.length; i++) if (ci < BRACKETS[i][0]) return (Math.round(BRACKETS[i][1] * 1000) / 10) + "%";
+    return "24%";
+  }
+  ["base", "profit", "age", "cocost", "sute", "wmcr"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
