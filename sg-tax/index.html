@@ -63,7 +63,7 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
 <body>
 <main>
 <h1>新加坡副业税务：个体户 vs 私人公司</h1>
-<p class="sub">填工资（可以留空）和副业利润，实时比较四种做法交多少税、留下多少钱。</p>
+<p class="sub">填工资（可以留空）和副业利润，实时比较个体户和公司（利润留存）各交多少税、留下多少钱。</p>
 <p class="note"><b>不是税务意见。</b>这里是按公开规则做的粗算，只用来理解量级。真要开公司或报税，先找持牌会计师或 IRAS 核对。全文说的都是合法节税：用法律明文给的税率、免税额和结构，不是逃税。输入只在你的浏览器里计算，不上传、不保存。</p>
 
 <section class="panel" aria-label="计算器">
@@ -95,20 +95,20 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
       </select>
     </label>
     <label>WMCR 职业母亲子女减免（S$）
-      <small>只在没有工资时用到（有工资时默认已经用在工资上）。不适用填 0；2024 年起出生的孩子：第一个 8,000，第二个 10,000，第三个起 12,000。</small>
+      <small>只影响个体户、而且只在没有工资时用到（有工资时默认已经用在工资上）；不影响公司税。不适用填 0；2024 年起出生的孩子：第一个 8,000，第二个 10,000，第三个起 12,000。</small>
       <input id="wmcr" type="text" inputmode="numeric" value="0" autocomplete="off">
     </label>
   </div>
   <p class="mode" id="mode"></p>
   <div class="cards" id="cards"></div>
   <div class="be" id="be"></div>
-  <p class="mode">假设：个税按居民税率表（YA2024 起），不计个税退税；个体户成本 $100/年（ACRA 续期，自己报税）；公司税不计公司税退税；没有工资时个人只算劳动所得减免 $1,000 和你填的 WMCR（都不超过劳动所得），没算父母税务回扣、SRS 等其他减免；有工资时假设这些减免已经用在工资上，副业直接叠在边际税率上。「流失」= 税 + 合规成本；MediSave 进你自己的账户，不算流失。董事费+派息一栏按 $500 一档找总流失最少的董事费。</p>
+  <p class="mode">假设：个税按居民税率表（YA2024 起），不计个税退税；个体户成本 $100/年（ACRA 续期，自己报税）；公司税不计公司税退税；没有工资时个人只算劳动所得减免 $1,000 和你填的 WMCR（都不超过劳动所得），没算父母税务回扣、SRS 等其他减免；有工资时假设这些减免已经用在工资上，副业直接叠在边际税率上。「流失」= 税 + 合规成本；MediSave 进你自己的账户，不算流失。公司只算利润全部留在公司（不发董事费、不派息）；以后派一级股息不用再交个税。</p>
 </section>
 
 <h2>一句话结论</h2>
 <ul>
   <li><b>有工资、边际税率较高时</b>，副业利润过一个不高的门槛，私人公司（利润交约 4-8% 的公司税，再派免税的一级股息）就比个体户省；门槛和省多少看你的工资，上面计算器按你填的数实时算。</li>
-  <li><b>不领工资时</b>，个人的免税额和低档税率够用，利润不高时个体户更省；利润高了再开公司，用「董事费填满个人低税档 + 剩下的派息」最省。</li>
+  <li><b>不领工资时</b>，个人的免税额和低档税率够用，利润不高时个体户更省；利润高了公司留存才更省。</li>
   <li><b>验证期（还没有稳定利润）先别开公司：</b>公司每年先花一笔合规成本，个体户的亏损还能抵工资。</li>
 </ul>
 
@@ -271,25 +271,11 @@ function coRetain(p, o) {
   var t = cit(p - o.coCost, o.sute);
   return { tax: t, cost: o.coCost, ma: 0, cash: 0, locked: p - o.coCost - t };
 }
-function coDividend(p, o) {
-  var r = coRetain(p, o);
-  return { tax: r.tax, cost: r.cost, ma: 0, cash: r.locked, locked: 0 };
-}
-function coFeeDiv(p, o, step) {
-  step = step || 500;
-  var c0 = cit(p - o.coCost, o.sute);
-  var best = [c0 + o.coCost, 0, c0];
-  for (var f = 0; f <= p - o.coCost; f += step) {
-    var ct = cit(p - o.coCost - f, o.sute), pt = incrTaxPersonal(f, o);
-    var leak = ct + pt + o.coCost;
-    if (leak < best[0] - 1e-9) best = [leak, f, ct + pt];
-  }
-  return { tax: best[2], cost: o.coCost, ma: 0, cash: p - best[0], locked: 0, fee: best[1] };
-}
+// 平衡点：扫描利润 $1k-$400k，找个体户的税 + 成本第一次高过公司留存的点（跟填的利润无关）
 function breakeven(o, countMa) {
   for (var p = 1000; p <= 400000; p += 1000) {
-    var s = sole(p, o), fd = coFeeDiv(p, o, 1000);
-    if (s.tax + s.cost + (countMa ? s.ma : 0) > fd.tax + fd.cost) return p;
+    var s = sole(p, o), r = coRetain(p, o);
+    if (s.tax + s.cost + (countMa ? s.ma : 0) > r.tax + r.cost) return p;
   }
   return null;
 }
@@ -313,23 +299,17 @@ function breakeven(o, countMa) {
     $("mode").textContent = o.base
       ? "按「有工资」计算：副业叠在工资上，边际税率 " + marginal(o.base) + "。"
       : "按「无工资」计算：副业是唯一的劳动所得。";
-    var s = sole(p, o), r = coRetain(p, o), d = coDividend(p, o), fd = coFeeDiv(p, o);
+    var s = sole(p, o), r = coRetain(p, o);
     var rows = [
       { k: "sole", name: "个体户", x: s, leak: s.tax + s.cost, keepLabel: "到手", keep: s.cash },
-      { k: "co", name: "公司：利润留存", x: r, leak: r.tax + r.cost, keepLabel: "留在公司", keep: r.locked },
-      { k: "co", name: "公司：全部派息", x: d, leak: d.tax + d.cost, keepLabel: "到手", keep: d.cash },
-      { k: "fd", name: "公司：董事费 + 派息", x: fd, leak: fd.tax + fd.cost, keepLabel: "到手", keep: fd.cash }
+      { k: "co", name: "公司：利润留存", x: r, leak: r.tax + r.cost, keepLabel: "留在公司", keep: r.locked }
     ];
-    // 按三类比：个体户 / 公司（留存/派息）/ 公司董事费+派息，取第一个最小值
-    var cats = [["sole", rows[0].leak], ["co", rows[2].leak], ["fd", rows[3].leak]];
-    var win = cats[0];
-    for (var i = 1; i < cats.length; i++) if (cats[i][1] < win[1]) win = cats[i];
+    var win = rows[1].leak < rows[0].leak ? ["co"] : ["sole"];
     $("cards").innerHTML = rows.map(function (row) {
       var x = row.x;
       return '<div class="res' + (row.k === win[0] ? " win" : "") + '"><span class="badge">流失最少</span>' +
         "<h4>" + row.name + "</h4><dl>" +
-        (row.k === "fd" ? "<dt>最优董事费</dt><dd>" + fmt(x.fee) + "</dd>" : "") +
-        "<dt>" + (row.k === "sole" ? "个税增加" : row.k === "fd" ? "公司税 + 个税" : "公司税") + "</dt><dd>" + fmt(x.tax) + "</dd>" +
+        "<dt>" + (row.k === "sole" ? "个税增加" : "公司税") + "</dt><dd>" + fmt(x.tax) + "</dd>" +
         "<dt>MediSave</dt><dd>" + fmt(x.ma) + "</dd>" +
         "<dt>合规成本</dt><dd>" + fmt(x.cost) + "</dd>" +
         "<dt>流失（税 + 成本）</dt><dd>" + fmt(row.leak) + "</dd>" +
@@ -340,9 +320,10 @@ function breakeven(o, countMa) {
     if (!memo[key]) memo[key] = [breakeven(o, false), breakeven(o, true)];
     var be = memo[key];
     var say = function (v) { return v ? "利润约 <b>" + fmt(v) + "</b> 起" : "<b>$400,000 以内个体户都不更贵</b>"; };
-    $("be").innerHTML = "<b>平衡点</b>（" + (o.base ? "按你填的工资" : "无工资") + "，公司按董事费 + 派息算）：" +
+    $("be").innerHTML = "<b>平衡点</b>（" + (o.base ? "按你填的工资" : "无工资") + "，公司按利润留存算）：" +
       say(be[0]) + (be[0] ? "，公司的税 + 成本低于个体户" : "") +
-      "。<br>如果把 MediSave 也当成本：" + say(be[1]) + "。";
+      "。<br>如果把 MediSave 也当成本：" + say(be[1]) + "。" +
+      "<br><small>平衡点是把利润从 $1,000 扫到 $400,000 找出来的，所以跟上面填的副业利润无关；改工资、年龄档、合规成本、课税年或 WMCR 会变。</small>";
   }
   function marginal(ci) {
     for (var i = 0; i < BRACKETS.length; i++) if (ci < BRACKETS[i][0]) return (Math.round(BRACKETS[i][1] * 1000) / 10) + "%";
