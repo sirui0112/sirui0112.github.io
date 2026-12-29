@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="推理庄园">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Mystery Manor — 逻辑推理谋杀案</title>
+<style>
+  :root{
+    --bg:#0b0d12;
+    --panel:#161a22;
+    --panel-soft:#1d222c;
+    --border:#2a303c;
+    --text:#eef0f4;
+    --text-muted:#9aa2b1;
+    --accent:#e0a63b;
+    --accent-soft:#f3c877;
+    --danger:#e0563b;
+    --ok:#4caf7d;
+    --crime:#5c1f22;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 0%, #1a1420 0%, transparent 45%),
+      radial-gradient(circle at 85% 100%, #141a24 0%, transparent 45%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Georgia","Songti SC","STSong",serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:2rem 1rem 3rem;
+  }
+  header{ text-align:center; max-width:760px; margin-bottom:1.4rem; }
+  h1{
+    font-size:2.3rem;
+    margin:0 0 0.3rem;
+    letter-spacing:0.02em;
+    color:var(--accent-soft);
+    text-shadow:0 0 24px rgba(224,166,59,0.25);
+  }
+  .subtitle{ color:var(--text-muted); font-size:1rem; margin:0; }
+
+  .toolbar{
+    display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:center;
+    margin:1.1rem 0 0.4rem;
+  }
+  select, button{
+    font-family:inherit;
+    font-size:0.92rem;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--panel-soft);
+    color:var(--text);
+    padding:0.5rem 0.9rem;
+    cursor:pointer;
+  }
+  button:hover, select:hover{ border-color:var(--accent); }
+  button.primary{
+    background:var(--accent); color:#241a05; font-weight:700; border-color:var(--accent);
+  }
+  button.primary:hover{ background:var(--accent-soft); }
+  #mode-toggle-btn{ font-weight:700; min-width:8.5rem; }
+  #mode-toggle-btn[aria-pressed="true"]{
+    background:var(--danger); color:#2a0d07; border-color:var(--danger);
+  }
+  #mode-toggle-btn[aria-pressed="true"]:hover{ background:#e87a63; }
+
+  .status-row{
+    display:flex; gap:1.4rem; flex-wrap:wrap; justify-content:center;
+    color:var(--text-muted); font-size:0.9rem; margin:0.6rem 0 1rem;
+  }
+  .status-row b{ color:var(--text); }
+
+  .layout{
+    display:flex; gap:1.6rem; flex-wrap:wrap; justify-content:center; align-items:flex-start;
+    max-width:1100px; width:100%;
+  }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1.1rem 1.2rem 1.3rem;
+  }
+
+  .clue-panel{ flex:1 1 320px; max-width:380px; }
+  .clue-panel h2{ margin:0 0 0.6rem; font-size:1.15rem; color:var(--accent-soft); }
+  .corridor{
+    font-size:0.85rem; color:var(--text-muted); margin:0 0 0.9rem;
+    padding:0.5rem 0.6rem; background:var(--panel-soft); border-radius:8px; line-height:2.1;
+  }
+  .loc-chip{
+    display:inline-flex; align-items:center; gap:0.3rem;
+    color:var(--text); font-weight:600; margin:0 0.15rem;
+  }
+  .loc-chip-swatch{
+    display:inline-block; width:0.65rem; height:0.65rem; border-radius:3px;
+  }
+  ol.clues{ margin:0; padding-left:1.3rem; display:flex; flex-direction:column; gap:0.55rem; }
+  ol.clues li{ font-size:0.95rem; line-height:1.4; }
+
+  .grid-panel{ flex:1 1 420px; max-width:620px; }
+  .victim-line{ font-size:0.92rem; color:var(--text-muted); margin:0 0 0.9rem; }
+  .victim-line b{ color:var(--danger); }
+
+  table.board{ border-collapse:collapse; width:100%; }
+  table.board th, table.board td{
+    border:1px solid var(--border);
+    text-align:center;
+  }
+  table.board th{
+    padding:0.5rem 0.3rem;
+    font-size:0.82rem;
+    color:var(--text-muted);
+    font-weight:600;
+    background:var(--panel-soft);
+  }
+  table.board th.crime-col{ color:var(--danger); background:var(--crime); }
+  table.board th .loc-swatch{
+    display:block; width:1.8rem; height:0.5rem; border-radius:3px;
+    margin:0 auto 0.35rem;
+  }
+  table.board td.suspect-cell{
+    text-align:left;
+    padding:0.4rem 0.5rem;
+    font-size:0.9rem;
+    white-space:nowrap;
+    width:4rem;
+    background:var(--panel-soft);
+  }
+  td.cell{
+    width:3.8rem; height:2.6rem;
+    cursor:pointer;
+    font-size:1.3rem;
+    user-select:none;
+    transition:background 0.15s;
+  }
+  td.cell:hover{ background:#242a36; }
+  td.cell.crime-col{ background:rgba(92,31,34,0.35); }
+  td.cell.crime-col:hover{ background:rgba(92,31,34,0.55); }
+  td.cell.mark-x{ color:var(--text-muted); }
+  td.cell.mark-o{ color:var(--ok); font-weight:700; }
+  td.cell.wrong{ color:var(--danger); background:rgba(224,86,59,0.18); }
+
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(0,0,0,0.65);
+    display:none; align-items:center; justify-content:center; z-index:10;
+  }
+  .modal-backdrop.show{ display:flex; }
+  .modal{
+    background:var(--panel); border:1px solid var(--accent); border-radius:16px;
+    padding:1.8rem 2rem; max-width:420px; text-align:center;
+    box-shadow:0 0 40px rgba(224,166,59,0.25);
+  }
+  .modal h2{ color:var(--accent-soft); margin-top:0; }
+  .modal p{ color:var(--text-muted); line-height:1.6; }
+  .modal .murderer{ color:var(--danger); font-weight:700; }
+
+  @media (max-width:560px){
+    body{ padding:1.4rem 0.6rem 2rem; }
+    .panel{ padding:0.9rem 0.7rem 1rem; }
+    .clue-panel, .grid-panel{ flex:1 1 100%; min-width:0; max-width:100%; }
+    table.board{ table-layout:fixed; }
+    table.board th{ font-size:0.75rem; padding:0.4rem 0.1rem; }
+    table.board th .loc-swatch{ width:1.4rem; }
+    table.board th:first-child, table.board td.suspect-cell{ width:1.9rem; }
+    table.board td.suspect-cell{ text-align:center; padding:0.4rem 0; }
+    .suspect-cell .long{ display:none; }
+    td.cell{ width:auto; height:2.9rem; }
+  }
+
+  footer{ margin-top:2rem; color:#555; font-size:0.8rem; }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>🕵️ Mystery Manor</h1>
+    <p class="subtitle">一场逻辑推理谋杀案 · 每行每列只能有一位嫌疑人</p>
+  </header>
+
+  <div class="toolbar">
+    <select id="count" aria-label="人数">
+      <option value="4">4 位嫌疑人</option>
+      <option value="5" selected>5 位嫌疑人</option>
+      <option value="6">6 位嫌疑人</option>
+      <option value="7">7 位嫌疑人</option>
+    </select>
+    <select id="level" aria-label="难度">
+      <option value="easy" selected>轻松 · 逐条排除</option>
+      <option value="hard">烧脑 · 几条连着推</option>
+    </select>
+    <button class="primary" id="new-game-btn">🎲 新案件</button>
+    <button id="reveal-btn">🔎 揭晓答案</button>
+    <button id="mode-toggle-btn" aria-pressed="false">● 确认模式</button>
+  </div>
+
+  <div class="status-row">
+    <span>📋 线索数 <b id="clue-count">0</b></span>
+    <span>🏚 房间数 <b id="room-count">0</b></span>
+    <span>🧠 难度 <b id="level-name"></b></span>
+  </div>
+
+  <div class="layout">
+    <div class="panel clue-panel">
+      <h2>案情线索</h2>
+      <div class="corridor" id="corridor"></div>
+      <ol class="clues" id="clue-list"></ol>
+    </div>
+
+    <div class="panel grid-panel">
+      <p class="victim-line">庄园主人 <b>Lord Alistair Blackwood</b> 被发现死于标记 💀 的房间。工具栏里可切换「● 确认模式」／「✕ 排除模式」，点击格子按当前模式标记或取消标记。每行每列只能有一个 ●。</p>
+      <table class="board" id="board"></table>
+    </div>
+  </div>
+
+  <footer>原创小游戏，打开过一次后没网也能玩。</footer>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <h2 id="modal-title">案件侦破！</h2>
+      <p id="modal-body"></p>
+      <button class="primary" id="modal-new-game">🎲 开始新案件</button>
+      <button id="modal-close">看看表格</button>
+    </div>
+  </div>
+
+<script id="engine">
+/* 出题引擎：不碰页面，私有仓库里的测试脚本会单独抽出来批量测试。
+ * 线索用数组表示（["not", 嫌疑人, 房间] 这种），文字和判定都由 makeClue 生成。 */
+var MM = (function(){
+  const SUSPECTS = ["A","B","C","D","E","F","G"];
+  const LOCATIONS = [
+    {name:"藏书室",   color:"#7c5cbf"},
+    {name:"温室花房", color:"#3fa34d"},
+    {name:"红酒地窖", color:"#8c2f39"},
+    {name:"台球室",   color:"#b5842c"},
+    {name:"观星台",   color:"#2f6f8c"},
+    {name:"音乐厅",   color:"#c96b3f"},
+    {name:"钟楼",     color:"#c65b8f"},
+  ];
+  /* 各类线索被选中的权重；「不在某房间」最无聊，压低 */
+  const WEIGHT = {not:0.6, order:1, adj:1, nonadj:0.8, gap:1, edge:0.7, between:1, xor:1, ifthen:1};
+  const TIME_LIMIT = 400;   // 毫秒；超过就用下面的备用题，页面不会卡死
+
+  /* 备用题：每种「人数-难度」一道，用时把嫌疑人重新打乱 */
+  const FALLBACK = {
+    "4-easy": {"perm":[1,0,3,2],"clues":[["between",3,0,2],["edge",1,true],["order",0,2],["adj",0,1]]},
+    "4-hard": {"perm":[1,0,2,3],"clues":[["gap",1,3,2],["order",0,2],["ifthen",1,2,3,1]]},
+    "5-easy": {"perm":[4,2,1,0,3],"clues":[["gap",0,3,3],["order",1,4],["nonadj",2,4],["adj",0,4]]},
+    "5-hard": {"perm":[2,3,1,4,0],"clues":[["xor",1,4,0,0],["gap",0,3,1],["gap",0,4,1],["between",2,1,4]]},
+    "6-easy": {"perm":[4,3,1,0,2,5],"clues":[["gap",3,5,4],["xor",1,4,3,4],["adj",0,1],["gap",4,5,2]]},
+    "6-hard": {"perm":[2,0,4,5,3,1],"clues":[["between",4,1,3],["adj",0,5],["between",0,1,4],["xor",1,2,3,4],["adj",2,4],["nonadj",4,5]]},
+    "7-easy": {"perm":[2,5,3,4,0,1,6],"clues":[["order",5,2],["edge",5,false],["adj",0,2],["between",1,2,6],["gap",0,4,1],["order",2,6],["xor",3,6,4,0]]},
+    "7-hard": {"perm":[5,6,3,2,1,4,0],"clues":[["xor",5,6,3,0],["xor",1,3,6,3],["xor",3,4,0,1],["gap",1,5,1],["gap",0,4,3],["nonadj",1,3]]}
+  };
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+  const range = n => [...Array(n).keys()];
+
+  /* who：涉及的嫌疑人（总是 spec 里紧跟种类的几个）；test(p)：p[嫌疑人]=房间序号；parts：文字，{l} 是房间 */
+  function makeClue(n, s){
+    const S = i => `嫌疑人 ${SUSPECTS[i]}`;
+    const [kind, a, b, c, d] = s;
+    switch(kind){
+      case "not": return {kind, spec:s, who:[a], test:p => p[a] !== b,
+        parts:[`${S(a)} 当晚不在「`, {l:b}, "」。"]};
+      case "edge": return {kind, spec:s, who:[a], test:p => (p[a] === 0 || p[a] === n-1) === b,
+        parts:[b ? `${S(a)} 的房间在走廊的某一头（第一间或最后一间）。` : `${S(a)} 的房间不在走廊两头。`]};
+      case "order": return {kind, spec:s, who:[a,b], test:p => p[a] < p[b],
+        parts:[`沿着走廊方向，${S(a)} 所在的房间排在${S(b)} 之前。`]};
+      case "adj": return {kind, spec:s, who:[a,b], test:p => Math.abs(p[a]-p[b]) === 1,
+        parts:[`${S(a)} 与${S(b)} 所在的房间在走廊上相邻。`]};
+      case "nonadj": return {kind, spec:s, who:[a,b], test:p => Math.abs(p[a]-p[b]) !== 1,
+        parts:[`${S(a)} 与${S(b)} 所在的房间在走廊上不相邻。`]};
+      case "gap": return {kind, spec:s, who:[a,b], test:p => Math.abs(p[a]-p[b]) === c+1,
+        parts:[`${S(a)} 与${S(b)} 的房间之间正好隔着 ${c} 间房。`]};
+      case "between": return {kind, spec:s, who:[a,b,c], test:p => (p[b]<p[a] && p[a]<p[c]) || (p[c]<p[a] && p[a]<p[b]),
+        parts:[`沿着走廊看，${S(a)} 的房间在${S(b)} 和${S(c)} 之间（不一定紧挨着）。`]};
+      case "xor": return {kind, spec:s, who:[a,b], test:p => (p[a]===c) !== (p[b]===d),
+        parts:[`以下两句话中恰好有一句为真：${S(a)} 在「`, {l:c}, `」；${S(b)} 在「`, {l:d}, "」。"]};
+      case "ifthen": return {kind, spec:s, who:[a,b], test:p => p[a] !== c || p[b] === d,
+        parts:[`如果${S(a)} 在「`, {l:c}, `」，那么${S(b)} 在「`, {l:d}, "」。"]};
+    }
+    throw new Error("未知线索 " + kind);
+  }
+
+  /* 按种类列出所有对答案 perm 成立的线索 */
+  function candidates(n, perm){
+    const by = {};
+    const add = (...s) => { if(makeClue(n, s).test(perm)) (by[s[0]] = by[s[0]] || []).push(s); };
+    for(const a of range(n)){
+      add("edge", a, true); add("edge", a, false);
+      for(const l of range(n)) add("not", a, l);
+      for(const b of range(n)){
+        if(a === b) continue;
+        add("order", a, b);
+        if(a < b){
+          add("adj", a, b); add("nonadj", a, b);
+          for(let k=1;k<=n-2;k++) add("gap", a, b, k);
+        }
+        for(let c=b+1;c<n;c++) if(c !== a) add("between", a, b, c);
+        for(const l1 of range(n)) for(const l2 of range(n)){
+          if(a < b) add("xor", a, b, l1, l2);
+          if(l1 !== l2) add("ifthen", a, b, l1, l2);
+        }
+      }
+    }
+    for(const k in by) by[k] = shuffle(by[k]);
+    return by;
+  }
+
+  /* 全部排列只列一次；每条线索对应一张位图，「还剩哪些可能」就是位图相与 */
+  const permCache = {};
+  function allPerms(n){
+    if(permCache[n]) return permCache[n];
+    const out = [], p = [], used = [];
+    (function rec(){
+      if(p.length === n){ out.push(p.slice()); return; }
+      for(let l=0;l<n;l++) if(!used[l]){ used[l]=true; p.push(l); rec(); p.pop(); used[l]=false; }
+    })();
+    return permCache[n] = out;
+  }
+  function mask(n, clue){
+    const P = allPerms(n), m = new Int32Array(Math.ceil(P.length/32));
+    for(let i=0;i<P.length;i++) if(clue.test(P[i])) m[i>>5] |= 1 << (i&31);
+    return m;
+  }
+  function isUnique(masks){
+    let found = false;
+    for(let w=0; w<masks[0].length; w++){
+      let v = -1;
+      for(const m of masks) v &= m[w];
+      if(v === 0) continue;
+      if(found || (v & (v-1)) !== 0) return false;
+      found = true;
+    }
+    return found;
+  }
+
+  /* 一套唯一解、去掉任何一条都不再唯一的线索。
+     全部「不在某房间」合起来必定定出答案，所以循环一定会结束。 */
+  function buildClueSet(n, perm){
+    const pool = candidates(n, perm), count = {};
+    let chosen = [], cur = null;
+    while(!cur || !isUnique([cur])){
+      const kinds = Object.keys(pool).filter(k => pool[k].length);
+      const w = kinds.map(k => WEIGHT[k] / (1 + (count[k]||0)));
+      let r = Math.random() * w.reduce((x,y) => x+y, 0), i = 0;
+      while(i < kinds.length-1 && (r -= w[i]) > 0) i++;
+      const clue = makeClue(n, pool[kinds[i]].pop()), m = mask(n, clue);
+      const next = cur ? cur.map((v,x) => v & m[x]) : m;
+      if(cur && next.every((v,x) => v === cur[x])) continue;   // 没带来新信息
+      cur = next; chosen.push({clue, m}); count[clue.kind] = (count[clue.kind]||0) + 1;
+    }
+    /* 去多余：先试着拿掉「不在某房间」。条件只会越拿越松，扫一遍就够 */
+    const order = shuffle(chosen).sort((x,y) => (y.clue.kind==="not") - (x.clue.kind==="not"));
+    for(const c of order){
+      const rest = chosen.filter(x => x !== c);
+      if(rest.length && isUnique(rest.map(x => x.m))) chosen = rest;
+    }
+    return chosen.map(x => x.clue);
+  }
+
+  /* 「轻松」的定义：每次只看一条线索排除格子，再加上「这人只剩一间」「这间只剩一人」，
+     反复做就能解完。做不完的就是「烧脑」，要把几条线索连起来想。 */
+  function solvableStepByStep(n, clues){
+    const dom = range(n).map(() => (1<<n)-1);
+    const single = v => (v & (v-1)) === 0;
+    let changed = true;
+    while(changed){
+      changed = false;
+      const set = (i, v) => { if(v !== dom[i]){ dom[i] = v; changed = true; } };
+      for(const c of clues){
+        const keep = c.who.map(() => 0), p = [];
+        (function rec(k, used){
+          if(k === c.who.length){ if(c.test(p)) c.who.forEach((s,x) => { keep[x] |= 1 << p[s]; }); return; }
+          for(let l=0;l<n;l++) if((dom[c.who[k]]>>l & 1) && !(used>>l & 1)){ p[c.who[k]] = l; rec(k+1, used | 1<<l); }
+        })(0, 0);
+        c.who.forEach((s,x) => set(s, keep[x]));
+      }
+      for(let i=0;i<n;i++) if(single(dom[i])) for(let j=0;j<n;j++) if(j !== i) set(j, dom[j] & ~dom[i]);
+      for(let l=0;l<n;l++){
+        const at = range(n).filter(i => dom[i]>>l & 1);
+        if(at.length === 1) set(at[0], 1<<l);
+      }
+    }
+    return dom.every(single);
+  }
+
+  function fromFallback(n, level){
+    const f = FALLBACK[n + "-" + level], to = shuffle(range(n)), perm = [];
+    f.perm.forEach((l,i) => { perm[to[i]] = l; });
+    const clues = f.clues.map(s => {
+      const k = makeClue(n, s).who.length;
+      return makeClue(n, s.map((v,x) => x >= 1 && x <= k ? to[v] : v));
+    });
+    return {n, level, perm, clues:shuffle(clues), fallback:true};
+  }
+
+  /* level: "easy" | "hard" */
+  function generate(n, level, timeLimit){
+    const end = Date.now() + (timeLimit === undefined ? TIME_LIMIT : timeLimit);
+    while(Date.now() < end){
+      const perm = shuffle(range(n)), clues = buildClueSet(n, perm);
+      if(clues.length > n + 2) continue;   // 线索太多读着累
+      if(solvableStepByStep(n, clues) === (level === "easy"))
+        return {n, level, perm, clues:shuffle(clues), fallback:false};
+    }
+    return fromFallback(n, level);
+  }
+
+  return {SUSPECTS, LOCATIONS, shuffle, makeClue, generate};
+})();
+</script>
+<script>
+const LEVEL_NAME = {easy:"轻松", hard:"烧脑"};
+let game = null;
+let xMode = false;
+
+function newGame(){
+  const n = parseInt(document.getElementById('count').value, 10);
+  const level = document.getElementById('level').value;
+  const {perm, clues} = MM.generate(n, level);
+  const crimeLoc = Math.floor(Math.random()*n);
+  game = {
+    n, level, perm, clues, crimeLoc,
+    suspects: MM.SUSPECTS.slice(0,n),
+    locations: MM.shuffle(MM.LOCATIONS).slice(0,n),
+    murderer: perm.indexOf(crimeLoc),
+    marks: Array.from({length:n}, () => new Array(n).fill('')),
+    solved: false,
+  };
+  closeModal();
+  render();
+}
+
+function render(){
+  document.getElementById('clue-count').textContent = game.clues.length;
+  document.getElementById('room-count').textContent = game.n;
+  document.getElementById('level-name').textContent = LEVEL_NAME[game.level];
+
+  renderCorridor();
+
+  const clueList = document.getElementById('clue-list');
+  clueList.innerHTML = '';
+  game.clues.forEach(c => {
+    const li = document.createElement('li');
+    c.parts.forEach(part => {
+      if(typeof part === 'string'){
+        li.appendChild(document.createTextNode(part));
+      } else {
+        const chip = document.createElement('span');
+        chip.classList.add('loc-chip');
+        const sw = document.createElement('span');
+        sw.classList.add('loc-chip-swatch');
+        sw.style.background = game.locations[part.l].color;
+        chip.appendChild(sw);
+        chip.appendChild(document.createTextNode(game.locations[part.l].name));
+        li.appendChild(chip);
+      }
+    });
+    clueList.appendChild(li);
+  });
+
+  renderBoard();
+}
+
+function renderCorridor(){
+  const el = document.getElementById('corridor');
+  el.innerHTML = '';
+  el.appendChild(document.createTextNode('🏚 房间沿走廊排列顺序：'));
+  game.locations.forEach((loc, idx) => {
+    const chip = document.createElement('span');
+    chip.classList.add('loc-chip');
+    const sw = document.createElement('span');
+    sw.classList.add('loc-chip-swatch');
+    sw.style.background = loc.color;
+    chip.appendChild(sw);
+    chip.appendChild(document.createTextNode(loc.name));
+    el.appendChild(chip);
+    if(idx < game.locations.length - 1) el.appendChild(document.createTextNode(' → '));
+  });
+}
+
+function renderBoard(){
+  const n = game.n;
+  const table = document.getElementById('board');
+  table.innerHTML = '';
+
+  const thead = document.createElement('tr');
+  thead.appendChild(document.createElement('th'));
+  game.locations.forEach((loc, l) => {
+    const th = document.createElement('th');
+    const sw = document.createElement('span');
+    sw.classList.add('loc-swatch');
+    sw.style.background = loc.color;
+    th.appendChild(sw);
+    th.appendChild(document.createTextNode((l === game.crimeLoc ? '💀 ' : '') + loc.name));
+    if(l === game.crimeLoc) th.classList.add('crime-col');
+    thead.appendChild(th);
+  });
+  table.appendChild(thead);
+
+  for(let i=0;i<n;i++){
+    const tr = document.createElement('tr');
+    const nameTd = document.createElement('td');
+    nameTd.classList.add('suspect-cell');
+    nameTd.innerHTML = `<span class="long">嫌疑人 </span>${game.suspects[i]}`;
+    tr.appendChild(nameTd);
+
+    for(let l=0;l<n;l++){
+      const td = document.createElement('td');
+      td.classList.add('cell');
+      if(l === game.crimeLoc) td.classList.add('crime-col');
+      const mark = game.marks[i][l];
+      if(mark === 'X'){ td.textContent = '✕'; td.classList.add('mark-x'); }
+      else if(mark === 'O'){ td.textContent = '●'; td.classList.add('mark-o'); }
+      td.addEventListener('click', () => onCellClick(i,l));
+      tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+}
+
+function setMark(i,l,next){
+  if(next === 'O'){
+    for(let c=0;c<game.n;c++) if(c!==l && game.marks[i][c]==='O') game.marks[i][c]='';
+    for(let r=0;r<game.n;r++) if(r!==i && game.marks[r][l]==='O') game.marks[r][l]='';
+  }
+  game.marks[i][l] = next;
+  renderBoard();
+  checkCompletion();
+}
+
+function onCellClick(i,l){
+  if(game.solved) return;
+  const cur = game.marks[i][l];
+  const target = xMode ? 'X' : 'O';
+  setMark(i,l, cur === target ? '' : target);
+}
+
+function checkCompletion(){
+  const n = game.n;
+  const assign = game.marks.map(row => row.indexOf('O'));
+  if(assign.some(v => v === -1)) return;
+
+  const allCorrect = assign.every((c,i) => c === game.perm[i]);
+  if(allCorrect){
+    finish('案件侦破！');
+  } else {
+    document.querySelectorAll('td.cell.mark-o').forEach(td => td.classList.remove('wrong'));
+    for(let i=0;i<n;i++){
+      if(assign[i] !== game.perm[i]){
+        const rowCells = document.getElementById('board').rows[i+1].cells;
+        rowCells[assign[i]+1].classList.add('wrong');
+      }
+    }
+  }
+}
+
+function finish(title){
+  game.solved = true;
+  const murderer = game.suspects[game.murderer];
+  const scene = game.locations[game.crimeLoc].name;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML =
+    `真凶是 <span class="murderer">嫌疑人 ${murderer}</span>，` +
+    `当晚与 Lord Blackwood 独处于「${scene}」。<br><br>` +
+    `${game.n} 位嫌疑人 · ${LEVEL_NAME[game.level]} · ${game.clues.length} 条线索`;
+  document.getElementById('modal-backdrop').classList.add('show');
+}
+
+function revealSolution(){
+  if(!game || game.solved) return;
+  for(let i=0;i<game.n;i++){
+    for(let l=0;l<game.n;l++){
+      game.marks[i][l] = (l === game.perm[i]) ? 'O' : 'X';
+    }
+  }
+  renderBoard();
+  finish('答案揭晓');
+}
+
+function closeModal(){
+  document.getElementById('modal-backdrop').classList.remove('show');
+}
+
+document.getElementById('new-game-btn').addEventListener('click', newGame);
+document.getElementById('modal-new-game').addEventListener('click', newGame);
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('reveal-btn').addEventListener('click', revealSolution);
+document.getElementById('mode-toggle-btn').addEventListener('click', () => {
+  xMode = !xMode;
+  const btn = document.getElementById('mode-toggle-btn');
+  btn.setAttribute('aria-pressed', String(xMode));
+  btn.textContent = xMode ? '✕ 排除模式' : '● 确认模式';
+});
+
+newGame();
+
+if("serviceWorker" in navigator && location.protocol === "https:"){
+  navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"});
+}
+</script>
+</body>
+</html>
