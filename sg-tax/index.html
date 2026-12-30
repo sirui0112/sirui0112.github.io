@@ -66,6 +66,14 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 th{background:var(--accent-soft)}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{margin-top:32px;color:var(--ink-2);font-size:12px}
+.dim-g{margin:20px 0 8px;font-size:14px;color:var(--ink-2);font-weight:600}
+.dim{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.dim h4{margin:0 0 8px;font-size:15px}
+.dim .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dim .two>div+div{border-left:1px solid var(--line);padding-left:14px}
+.dim .two span{display:block;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:2px}
+.dim .two p{margin:0;font-size:14px;line-height:1.55}
+.dim .tip{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -120,6 +128,7 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
   <li><b>不领工资时</b>，个人的免税额和低档税率够用，利润不高时个体户更省；利润高了开公司才更省，其中「董事费填满个人低税档 + 剩下的派息」通常流失最少。</li>
   <li><b>留存和全部派息交的税一样多</b>，区别只是钱留在公司还是到你手里；只有加上董事费才会改变税额。</li>
   <li><b>验证期（还没有稳定利润）先别开公司：</b>公司每年先花一笔合规成本，个体户的亏损还能抵工资。</li>
+  <li><b>税不是唯一标准：</b>责任、维护工作、用钱自由度、退出难度等，见<a href="#beyond-tax">第 6 节的对照</a>。</li>
 </ul>
 
 <h2>1. 个人所得税（简版）</h2>
@@ -182,8 +191,8 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
 <ul>
   <li><b>个体户：</b>ACRA 的注册条件只要求你本人用 Singpass 注册、提供住址（全部业主都住海外才需要本地代表）。注册页面没有提到对受雇人士的限制。</li>
   <li><b>公司：</b>新加坡居民可以自己当那名常住董事。但公司秘书不能是唯一董事本人，所以要么找一个人（例如家人）当秘书，要么花每年约 $300-600 请秘书公司。</li>
-  <li><b>真正的限制在雇佣合同：</b>先看合同和员工手册里的「兼职/外部业务（outside business interest）」「利益冲突」「知识产权归属」条款。很多金融机构要求外部业务<b>事先申报或批准</b>，做理财相关内容还可能碰到合规部门的规定。这一条比税更可能卡住你。</li>
-  <li>如果你在放无薪假或者带娃期间不领工资，计算器里工资留空就是这种情况。</li>
+  <li><b>真正的限制在雇佣合同：</b>很多合同要求兼职或外部业务先申报或批准，见<a href="#beyond-tax">第 6 节</a>。</li>
+  <li>不领工资的年份，计算器里工资留空就行。</li>
 </ul>
 
 <h2>4. 有工资时，总收入和税怎么算？</h2>
@@ -194,13 +203,10 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
   <li>具体数字（四种做法的税、到手、平衡点）看上面的计算器：填上你的工资应课税收入就是「有工资」，留空就是「无工资」。</li>
 </ul>
 
-<h2>5. 个体户 vs 公司，对个人有什么影响</h2>
+<h2>5. 个体户 vs 公司，对个人税务的影响</h2>
 <div class="tw"><table>
 <tr><th></th><th>个体户</th><th>私人公司</th></tr>
 <tr><td><b>平衡点</b></td><td>利润低于平衡点时更省；没有工资时平衡点高得多</td><td>利润高于平衡点时更省；工资越高、平衡点越低。按你的数字见计算器</td></tr>
-<tr><td><b>钱怎么拿出来</b></td><td>赚的就是你的，随时拿</td><td>只能通过：一级股息（免税，但要有可分配利润，按持股比例派）、董事费（要股东大会批准，交个税）、工资（交 CPF）、报销真实的公司开支。<b>公司原则上不能借钱给董事</b>，私人开支走公司会被当成收入</td></tr>
-<tr><td><b>责任</b></td><td>无限责任：生意的债务和官司由你个人承担</td><td>有限责任：一般以出资为限（但董事有法定义务，违规仍要个人负责）</td></tr>
-<tr><td><b>CPF</b></td><td>利润 &gt; $6k 强制交 MediSave（35-45 岁 9%，最多 $8,640/年），可以自愿填充 OA/SA 并有减免</td><td>派息和董事费都不产生 CPF；只有签了雇佣合同领工资才交 CPF（37%，钱被锁定）</td></tr>
 <tr><td><b>SRS</b></td><td>副业利润按较高边际税率交税时，SRS 存款（公民/PR 每年上限 $15,300，未重新核对官方页）的减免价值高</td><td>派息不交税，SRS 减免对副业没帮助（工资部分照常可用）</td></tr>
 <tr><td><b>WMCR</b></td><td>个体户利润算劳动所得。不领工资的年份，靠副业利润也能保住 WMCR（2024 年起出生的孩子：第一个 $8,000，第二个 $10,000，第三个起 $12,000）和劳动所得减免 $1,000</td><td>一级股息<b>不算</b>劳动所得。不领工资又只拿股息，WMCR 和劳动所得减免都拿不到，所以无工资时要发一点董事费</td></tr>
 <tr><td><b>$8 万减免上限</b></td><td>所有个人减免合计每年最多 $80,000；MediSave、SRS 等减免都占这个上限</td><td>公司开支在公司层面扣除，不占个人的 $8 万上限</td></tr>
@@ -208,23 +214,37 @@ footer{margin-top:32px;color:var(--ink-2);font-size:12px}
 </table></div>
 <p>来源：<a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/working-mother's-child-relief-(wmcr)" target="_blank" rel="noopener">IRAS WMCR</a>（固定额；劳动所得包括工作、生意和专业收入；多个孩子合计不超过劳动所得的 100%；$8 万总上限）、<a href="https://www.iras.gov.sg/taxes/individual-income-tax/self-employed/deductions-for-individuals/personal-reliefs-and-tax-rebates/cpf-provident-fund-relief-for-self-employed-employee-who-is-also-self-employed" target="_blank" rel="noopener">IRAS CPF 减免</a>、<a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/dividends" target="_blank" rel="noopener">IRAS 股息</a>。</p>
 
-<h2>6. 其他值得注意的问题</h2>
+<h2 id="beyond-tax">6. 除了税，还要比较什么</h2>
+<p>税差不多的时候，往往是下面这几条决定选哪种。</p>
+<p class="dim-g">一开始就要看</p>
+<div class="dim"><h4>责任风险</h4><div class="two"><div><span>个体户</span><p>你和生意是同一个法律主体。欠债或被告，用个人财产承担，没有上限。</p></div><div><span>公司</span><p>公司是独立的法律主体，股东一般只赔到出资为止。</p></div></div><p class="tip">例外：个人签了担保，或董事违反法定义务，仍要自己负责。可能让客户亏钱、受伤，或有大额合同时，这一条比税重要。</p></div>
+<div class="dim"><h4>雇佣合同（还在上班的人）</h4><div class="two"><div><span>个体户</span><p>多半算「兼职或外部业务」，可能要先申报或获批。</p></div><div><span>公司</span><p>除了外部业务，还多了董事和股东身份，有的合同会单独要求申报。</p></div></div><p class="tip">法律不禁止上班的人开副业，限制来自合同。先看兼职、利益冲突和知识产权归属这几条。</p></div>
+<div class="dim"><h4>每年的维护工作</h4><div class="two"><div><span>个体户</span><p>每 1 年或 3 年续期一次；利润写进个人报税表。</p></div><div><span>公司</span><p>要有公司秘书、编财务报表、交年审（非上市公司一般在财年结束后 7 个月内）、单独报公司税。</p></div></div><p class="tip">公司年审迟交罚 $300，迟超过 3 个月罚 $600。</p></div>
+<div class="dim"><h4>用钱的自由度</h4><div class="two"><div><span>个体户</span><p>赚到的就是你的，随时能用。</p></div><div><span>公司</span><p>钱属于公司，只能通过派息（要有利润）、工资、董事费或报销真实开支拿出来。</p></div></div><p class="tip">公司要有独立账户，私人开支不能走公司，公司原则上也不能借钱给董事。</p></div>
+<p class="dim-g">生意做大以后</p>
+<div class="dim"><h4>合伙和融资</h4><div class="two"><div><span>个体户</span><p>只能有一个老板。要加人，得改成合伙或公司。</p></div><div><span>公司</span><p>可以分股份、拉人入股；私人公司最多 50 个股东。</p></div></div><p class="tip">打算找合伙人或投资人，公司更合适。</p></div>
+<div class="dim"><h4>转让和延续</h4><div class="two"><div><span>个体户</span><p>生意跟着你本人走，要卖只能把资产、合同、客户逐项转过去。</p></div><div><span>公司</span><p>公司独立存在，换股东不影响它继续经营；卖股份要在 14 天内向 ACRA 申报。</p></div></div><p class="tip">个体户不能直接「变成」公司：要结束原来的生意，再注册一家新公司接手。</p></div>
+<p class="dim-g">容易忽略</p>
+<div class="dim"><h4>CPF</h4><div class="two"><div><span>个体户</span><p>年净利润超过 $6,000 就要交 MediSave，最多交多少看年龄（见 2.1）；其他户头自愿存。</p></div><div><span>公司</span><p>给自己发工资才交 CPF（55 岁及以下合计 37%）；派息和股东大会批准的董事费不交。</p></div></div><p class="tip">只拿股息的话 CPF 不会增加，养老和医疗要自己另外准备。</p></div>
+<div class="dim"><h4>退出难度</h4><div class="two"><div><span>个体户</span><p>在 Bizfile 上申报停业，免费，马上生效。第二年仍要报税。</p></div><div><span>公司</span><p>先停业、清掉债务和资产、报完税，再申请注销。申请免费，批准后至少还要 2 个月。</p></div></div><p class="tip">公司税务没结清，IRAS 会反对注销。</p></div>
+<p>来源：<a href="https://www.acra.gov.sg/register/business/choosing-business-structure/" target="_blank" rel="noopener">ACRA 选择商业结构</a>、<a href="https://www.acra.gov.sg/manage/sole-proprietorship-partnerships/overview/" target="_blank" rel="noopener">ACRA 个体户管理</a>、<a href="https://www.acra.gov.sg/manage/companies/legal-requirements-common-offences/filing-annual-returns-companies/deadline-requirements/" target="_blank" rel="noopener">ACRA 年审期限</a>、<a href="https://www.acra.gov.sg/manage/companies/legal-requirements-common-offences/filing-annual-returns-companies/penalties-enforcement-late-annual-return-filing/" target="_blank" rel="noopener">ACRA 迟交罚款</a>、<a href="https://www.acra.gov.sg/manage/companies/shares/transfer-of-shares/" target="_blank" rel="noopener">ACRA 股份转让</a>、<a href="https://licensing.gobusiness.gov.sg/e-adviser/home-based-business/take-your-business-further" target="_blank" rel="noopener">GoBusiness 个体户改公司</a>、<a href="https://www.cpf.gov.sg/service/article/are-cpf-contributions-payable-for-directors" target="_blank" rel="noopener">CPF 董事</a>、<a href="https://www.acra.gov.sg/manage/sole-proprietorship-partnerships/closing-a-sole-proprietorship-or-partnership/" target="_blank" rel="noopener">ACRA 个体户停业</a>、<a href="https://www.acra.gov.sg/manage/companies/closing-a-local-company/striking-off/" target="_blank" rel="noopener">ACRA 公司注销</a>、<a href="https://www.iras.gov.sg/taxes/corporate-income-tax/dormant-companies-or-companies-closing-down/companies-applying-for-strike-off-to-cease-registration" target="_blank" rel="noopener">IRAS 公司注销</a>、<a href="https://www.iras.gov.sg/contact-us/individual-income-tax" target="_blank" rel="noopener">IRAS 个人税常见问题</a>。</p>
+
+<h2>7. 其他值得注意的问题</h2>
 <ol>
   <li><b>先有利润再谈结构。</b>验证期副业多半是零收入或小亏。这个阶段个体户的亏损能抵工资，公司反而每年先花一笔合规成本。年利润稳定超过平衡点一截再开公司。SUTE 按公司成立后的前 3 个课税年算，晚开不浪费这 3 年。</li>
   <li><b>不能把工资包装成公司收入。</b>如果「副业」其实是给现在的雇主或类似雇主的人干活，IRAS 会看实质，按雇佣收入征税；所得税法第 33 条反避税条款可以否决只为省税的安排。合法节税的前提是公司真的在做独立的生意：有多个客户、自己定价、自担风险。</li>
   <li><b>公司的钱不是你的钱。</b>要有独立银行账户、保留凭证（一般要求保留 5 年），私人开支不能走公司。拿钱只走股息、董事费、报销三条路。</li>
-  <li><b>雇佣合同和合规部门。</b>金融行业通常要求申报外部业务和个人账户，做理财内容还要守住 MAS 对理财建议的监管边界。先看合同，再决定用不用自己的名字。</li>
   <li><b>MediSave 不是损失，但会锁钱。</b>个体户每年最多交几千到一万出头进 MediSave，到基本医疗储蓄额后溢出到 SA/RA。工资够高时可以写信给 CPF 申请少交。本来就想多存 CPF 的话，这笔钱算「强制储蓄」，不算成本。</li>
   <li><b>父母税务回扣（PTR）可以抵个体户的税。</b>不领工资那年副业的个税本来就少，PTR 会继续往后结转，不会作废。</li>
   <li><b>GST 和平台。</b>营业额 $1m 以下不用注册 GST。卖海外数字服务或通过平台接单时另看平台规则；平台公司已向 CPF 申报的平台工作收入，不计入自雇 MediSave 的 NTI。</li>
-  <li><b>公司会持续花钱。</b>公司秘书、年审、报税每年都要花，不做了还要申请注销（strike off）。个体户不续期就自动停止，几乎零成本。</li>
   <li><b>报税时间。</b>公司：财年结束后 3 个月内报 ECI（年营业额 ≤ $5m 且 ECI 为零可免），每年 11 月 30 日前报 Form C-S，营业额 ≤ $200k 可以报 Form C-S (Lite)（<a href="https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/basic-guide-to-corporate-income-tax-for-companies" target="_blank" rel="noopener">IRAS 公司税基本指南</a>）。个体户：每年 4 月和工资一起报 Form B（具体截止日以当年 IRAS 通知为准）。</li>
   <li><b>规则年年变。</b>公司税退税、个税退税每年预算案定，YA2027 起还没公布。每年 2 月预算案后这个页面的参数要重新核对。</li>
 </ol>
 
 <h2>核对日期</h2>
 <p>2026-12-29：IRAS 个人税率、公司税率/SUTE/退税、CPF 2026 自雇 MediSave 费率表、MediSave 限额条件、ACRA 个体户注册和公司董事/秘书要求、IRAS 股息/WMCR/GST 页面都在当天打开核对过。商业服务商价格以官网为准。</p>
-<p>没逐条核对官方页的几处（用之前再查）：SRS 上限 $15,300、公司不能借钱给董事、凭证保留 5 年、PTR 结转、个体户是否必须先在 ACRA 注册才能申报自雇收入。</p>
+<p>2026-12-30：第 6 节的责任、续期、年审和罚款、股东人数、股份转让、个体户改公司、停业和注销，按 ACRA、IRAS、GoBusiness 官方资料核对。</p>
+<p>没逐条核对官方页的几处（用之前再查）：SRS 上限 $15,300、公司不能借钱给董事、凭证保留 5 年、PTR 结转、派息要有利润、个人担保和雇佣合同的常见做法（一般经验）、个体户是否必须先在 ACRA 注册才能申报自雇收入。</p>
 
 <footer>不是税务意见。页面不收集任何数据，所有计算都在你的浏览器里完成。</footer>
 </main>
